@@ -24,7 +24,7 @@
     <nav>
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="works.html">Works</a></li>
+        <li><a href="#works">Works</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="#about">About</a></li>
       </ul>
@@ -138,12 +138,50 @@
       </div>
     </section>
 
-    <!-- ===== Letter: links to Works ===== -->
-    <section class="contact" id="contact">
-      <a class="letter" href="works.html" aria-label="Click to see my works">
-        <img src="images/letter.png" alt="" width="402" height="252" />
-        <span class="typed" aria-hidden="true"><span class="typed-ghost">click to see my works</span><span class="typed-line"><span class="typed-text" data-text="click to see my works">click to see my works</span><span class="caret"></span></span></span>
-      </a>
+    <!-- ===== My Works: a sealed letter that opens into project papers ===== -->
+    <section class="contact works" id="works">
+      <div class="works-heading">
+        <p class="eyebrow">Open the letter <span class="eyebrow-line"></span></p>
+        <h2>MY WORKS</h2>
+      </div>
+
+      <div class="stage">
+        <button class="letter" type="button" aria-expanded="false" aria-controls="works-papers" aria-label="Open the letter to see my works">
+          <img class="letter-art" src="images/letter.png" alt="" width="402" height="252" />
+          <span class="env-inside" aria-hidden="true"></span>
+          <span class="sheets" aria-hidden="true"><span class="sheet"></span><span class="sheet"></span><span class="sheet"></span></span>
+          <img class="env-front" src="images/letter-front.png" alt="" width="402" height="252" />
+          <span class="flap" aria-hidden="true"><span class="flap-front"></span><span class="flap-seal"></span><span class="flap-back"></span></span>
+          <span class="letter-overlay" aria-hidden="true"><span class="typed"><span class="typed-text" data-text="click to see my works"></span><span class="caret"></span></span></span>
+        </button>
+
+        <div class="works-papers" id="works-papers">
+          <button class="close-letter" type="button">Close letter <span aria-hidden="true">×</span></button>
+          <div class="papers-grid">
+          <article class="paper">
+            <div class="paper-thumb"><span>Project image</span></div>
+            <h3>Project title</h3>
+            <p>A one-line summary of the problem, your role and the outcome.</p>
+            <ul class="paper-tags"><li>UX Research</li><li>UI Design</li></ul>
+            <a class="paper-link" href="works.html">View case study <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="paper">
+            <div class="paper-thumb"><span>Project image</span></div>
+            <h3>Project title</h3>
+            <p>A one-line summary of the problem, your role and the outcome.</p>
+            <ul class="paper-tags"><li>UX Research</li><li>UI Design</li></ul>
+            <a class="paper-link" href="works.html">View case study <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="paper">
+            <div class="paper-thumb"><span>Project image</span></div>
+            <h3>Project title</h3>
+            <p>A one-line summary of the problem, your role and the outcome.</p>
+            <ul class="paper-tags"><li>UX Research</li><li>UI Design</li></ul>
+            <a class="paper-link" href="works.html">View case study <span aria-hidden="true">→</span></a>
+          </article>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -159,6 +197,8 @@
       const about = document.querySelector('#about');
       const homeLink = nav.querySelector('a[href="index.html"]:not(.logo)');
       const aboutLink = nav.querySelector('a[href="#about"]');
+      const worksLink = nav.querySelector('a[href="#works"]');
+      const works = document.querySelector('#works');
       // same colour stops as the About section's background gradient
       const stops = [[0, [244, 233, 224]], [.2, [233, 220, 209]], [.55, [185, 167, 151]], [.8, [138, 116, 100]], [1, [87, 69, 55]]];
       const ink = [42, 31, 25], cream = [244, 233, 224];
@@ -184,9 +224,12 @@
         // fill the bar with the page's own colour (the CSS adds the blur and soft edge)
         nav.style.setProperty('--nav-bg', `${r}, ${g}, ${b}`);
         // underline the link for the section under the bar
-        const inAbout = a.top <= h + 1 && a.bottom > h + 1;
+        const w = works.getBoundingClientRect();
+        const inWorks = w.top <= h + 1;
+        const inAbout = a.top <= h + 1 && !inWorks;
         homeLink.toggleAttribute('aria-current', a.top > h + 1);
         aboutLink.toggleAttribute('aria-current', inAbout);
+        worksLink.toggleAttribute('aria-current', inWorks);
       };
       addEventListener('scroll', update, { passive: true });
       addEventListener('resize', update);
@@ -195,27 +238,91 @@
   </script>
   <script>
     {
-      // Typewriter on the letter: types the line, pauses, erases, repeats
-      // while the section is on screen.
-      const el = document.querySelector('.typed-text');
-      const text = el.dataset.text;
+      // My Works letter: hover (or keyboard focus) shows a white overlay that
+      // types "click to see my works"; clicking opens the flap, papers slide
+      // out, then fly into place as project cards.
+      const section = document.querySelector('#works');
+      const letter = section.querySelector('.letter');
+      const typed = section.querySelector('.typed-text');
+      const sheets = [...section.querySelectorAll('.sheet')];
+      const cards = [...section.querySelectorAll('.paper')];
+      const closeBtn = section.querySelector('.close-letter');
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let i = 0, dir = 1, timer = null;
-      const tick = () => {
-        i += dir;
-        el.textContent = text.slice(0, i);
-        let wait = dir > 0 ? 75 + Math.random() * 60 : 35;
-        if (i >= text.length) { dir = -1; wait = 2600; }
-        else if (i <= 0) { dir = 1; wait = 700; }
-        timer = setTimeout(tick, wait);
+      const text = typed.dataset.text;
+      let timer = null, i = 0, busy = false;
+
+      // typing
+      const type = () => {
+        clearTimeout(timer);
+        const step = () => {
+          typed.textContent = text.slice(0, ++i);
+          if (i < text.length) timer = setTimeout(step, 70 + Math.random() * 50);
+        };
+        if (still) { i = text.length; typed.textContent = text; } else { i = 0; typed.textContent = ''; timer = setTimeout(step, 180); }
       };
-      if (!still) {
-        el.textContent = '';
-        new IntersectionObserver(([e]) => {
-          clearTimeout(timer);
-          if (e.isIntersecting) { i = 0; dir = 1; el.textContent = ''; timer = setTimeout(tick, 400); }
-        }, { threshold: 0.4 }).observe(document.querySelector('.letter'));
+      const showOverlay = () => {
+        if (letter.classList.contains('is-open') || letter.classList.contains('show-overlay')) return;
+        letter.classList.add('show-overlay');
+        type();
+      };
+      const hideOverlay = () => {
+        clearTimeout(timer);
+        letter.classList.remove('show-overlay');
+      };
+      letter.addEventListener('mouseenter', showOverlay);
+      letter.addEventListener('mouseleave', hideOverlay);
+      letter.addEventListener('focus', () => letter.matches(':focus-visible') && showOverlay());
+      letter.addEventListener('blur', hideOverlay);
+      // touch screens have no hover: show the overlay once the letter is in view
+      if (matchMedia('(hover: none)').matches) {
+        new IntersectionObserver(([e]) => e.isIntersecting ? showOverlay() : hideOverlay(), { threshold: 0.6 }).observe(letter);
       }
+
+      const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+
+      const open = async () => {
+        if (busy || section.classList.contains('show-works')) return;
+        busy = true;
+        hideOverlay();
+        letter.classList.add('is-open');            // flap opens, sheets rise (CSS)
+        letter.setAttribute('aria-expanded', 'true');
+        await wait(1300);
+        // fly each paper from its sheet in the envelope to its place in the grid
+        const from = sheets.map(s => s.getBoundingClientRect());
+        section.classList.add('show-works');
+        cards.forEach((c, n) => {
+          const to = c.getBoundingClientRect(), f = from[n];
+          c.style.transition = 'none';
+          c.style.transform = `translate(${f.left - to.left}px, ${f.top - to.top}px) scale(${f.width / to.width}, ${f.height / to.height})`;
+        });
+        section.offsetWidth; // apply the start positions before animating
+        cards.forEach((c, n) => {
+          c.style.transition = still ? 'none' : `transform .75s cubic-bezier(.2, .8, .2, 1) ${n * 90}ms, opacity .3s ease ${n * 90}ms`;
+          c.style.transform = '';
+        });
+        await wait(900);
+        closeBtn.focus({ preventScroll: true });
+        busy = false;
+      };
+
+      const close = async () => {
+        if (busy) return;
+        busy = true;
+        section.classList.add('closing');           // papers fade away
+        await wait(350);
+        section.classList.remove('show-works', 'closing');
+        cards.forEach(c => { c.style.transition = ''; c.style.transform = ''; });
+        await wait(250);
+        letter.classList.remove('is-open');         // sheets slide back, flap closes
+        letter.setAttribute('aria-expanded', 'false');
+        letter.focus({ preventScroll: true });
+        await wait(900);
+        busy = false;
+      };
+
+      letter.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      addEventListener('keydown', e => { if (e.key === 'Escape' && section.classList.contains('show-works')) close(); });
     }
   </script>
 </body>
