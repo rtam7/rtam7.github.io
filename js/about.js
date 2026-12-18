@@ -2,20 +2,20 @@
 // evidence board, then make a deduction to close the case.
 (() => {
   const clues = {
-    cats:    { label: 'Two cats',     title: 'Two suspicious cats', text: 'Witnesses confirm their names: Sora and Miso. Known associates of Rachel, often seen keeping her company while she works.' },
-    games:   { label: 'Roblox',       title: 'A computer, still logged in', text: 'Roblox is open: Bloxburg and Adopt Me. Someone here really likes building houses, which seems relevant.' },
-    drawing: { label: 'Drawings',     title: 'An iPad covered in flowers', text: 'She loves to draw. Cross-check: the flowers in this site’s phone menu were drawn by Rachel on Procreate.' },
-    ux:      { label: 'Wireframes',   title: 'Wireframes on the corkboard', text: 'Notes say she got into UX/UI because she loves hands-on projects and watching her creations and ideas come to life.' },
-    manhwa:  { label: 'Manhwa',       title: 'A shelf of manhwa', text: 'A well-used collection of Korean comics. The suspect reads manhwa in her free time.' },
-    dramas:  { label: 'Dramas',       title: 'The TV is warm', text: 'Watch history shows kdramas and cdramas. She is always taking recommendations.' }
+    cats:     { label: 'Sora & Miso', title: 'Two suspects on the rug', text: 'Identified as Sora and Miso, Rachel’s cats. Sora is the brown tabby with white fur around her mouth and belly. Both are extremely cute.' },
+    computer: { label: 'Figma',       title: 'A computer, Figma still open', text: 'Wireframes and screens everywhere. Rachel got into UX/UI because she loves hands-on projects and watching her creations and ideas come to life.' },
+    drawing:  { label: 'Drawings',    title: 'An iPad covered in flowers', text: 'She loves to draw. Cross-check: the flowers in this site’s phone menu were drawn by Rachel on Procreate.' },
+    manhwa:   { label: 'Manhwa',      title: 'Only a few books on the shelf', text: 'Strange for such a big manhwa fan. Further digging shows she reads most of hers online and buys a few favourites in print.' },
+    food:     { label: 'Food',        title: 'Ramen and boba, still warm', text: 'Takeout from somewhere new. Rachel loves trying out new foods and new places.' },
+    dramas:   { label: 'Dramas',      title: 'A suspicious TV', text: 'Odd: Rachel doesn’t actually own a TV. Planted evidence? Either way, she does love watching kdramas and cdramas.' }
   };
   const icons = {
-    cats:    '<path d="M5 20c0-5 3-8 7-8s7 3 7 8z"/><circle cx="12" cy="9" r="4"/><path d="M8.6 6.6 8 3l3 2.2M15.4 6.6 16 3l-3 2.2"/>',
-    games:   '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4M8.5 12.5V10L12 7.5l3.5 2.5v2.5z"/>',
-    drawing: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>',
-    ux:      '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h5M8 16h8"/>',
-    manhwa:  '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
-    dramas:  '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21l4-4 4 4M12 9.5q-1.5-1.8-3 0-1 1.5 3 4 4-2.5 3-4-1.5-1.8-3 0z"/>'
+    cats:     '<path d="M5 20c0-5 3-8 7-8s7 3 7 8z"/><circle cx="12" cy="9" r="4"/><path d="M8.6 6.6 8 3l3 2.2M15.4 6.6 16 3l-3 2.2"/>',
+    computer: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4M8 8h3v5H8zM13 8h3v2h-3z"/>',
+    drawing:  '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>',
+    manhwa:   '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+    food:     '<path d="M3 12h18a9 6 0 0 1-18 0z"/><path d="M8 4l5 7M12 3l4 8"/><path d="M8 20h8"/>',
+    dramas:   '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21l4-4 4 4M12 9.5q-1.5-1.8-3 0-1 1.5 3 4 4-2.5 3-4-1.5-1.8-3 0z"/>'
   };
   const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`;
 
@@ -39,7 +39,7 @@
     const board = game.querySelector('.board-slots').getBoundingClientRect();
     string.parentNode.setAttribute('viewBox', `0 0 ${board.width} ${board.height}`);
     // snake through the board (top row left to right, bottom row right to left) so the string never crosses itself
-    const path = ['cats', 'games', 'drawing', 'dramas', 'manhwa', 'ux'].filter(k => order.includes(k));
+    const path = ['cats', 'computer', 'drawing', 'dramas', 'food', 'manhwa'].filter(k => order.includes(k));
     string.setAttribute('points', path.map(k => {
       const r = game.querySelector(`.slot[data-slot="${k}"]`).getBoundingClientRect();
       return `${r.left - board.left + r.width / 2},${r.top - board.top + 10}`;
@@ -52,7 +52,7 @@
     <h2>Make your deduction</h2>
     <p>Based on the evidence, what drives this designer?</p>
     <div class="deduce" role="group" aria-label="Your deduction">
-      <button type="button" data-answer="no">Becoming a Bloxburg millionaire</button>
+      <button type="button" data-answer="no">Eating at every restaurant in town</button>
       <button type="button" data-answer="yes">Watching her ideas come to life</button>
       <button type="button" data-answer="no2">Finishing every manhwa ever</button>
     </div>`;
@@ -98,7 +98,7 @@
     } else {
       pick.disabled = true;
       pick.classList.add('wrong');
-      pick.textContent = pick.dataset.answer === 'no' ? 'Tempting, but no. Check the corkboard.' : 'Close, but that’s just a hobby.';
+      pick.textContent = pick.dataset.answer === 'no' ? 'Tempting, but that’s just a hobby. Check the computer.' : 'Close, but that’s just a hobby.';
     }
   });
 })();

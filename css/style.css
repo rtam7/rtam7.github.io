@@ -1143,12 +1143,14 @@ button.phone:hover img { transform: scale(1.02); }
 
 /* ---------- About Me: explore my room ---------- */
 .about-page { max-width: 1240px; }
-.room-game { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
-.room-frame {
+/* the room and the case notes sit together in one card: game on the left, clues on the right */
+.room-game {
+  display: grid; grid-template-columns: minmax(0, 1fr) 330px; align-items: stretch;
   padding: 14px; border-radius: 30px;
   background: var(--card); border: 3px solid #fff;
   box-shadow: 0 6px 22px rgba(140, 105, 80, .22);
 }
+.room-frame { align-self: center; }
 .room { position: relative; aspect-ratio: 1000 / 620; border-radius: 20px; overflow: hidden; }
 .room-art { display: block; width: 100%; height: 100%; }
 .spot {
@@ -1174,10 +1176,8 @@ button.phone:hover img { transform: scale(1.02); }
 }
 
 .room-note {
-  position: sticky; top: calc(var(--nav-h) + 20px);
-  padding: 24px 26px 28px; border-radius: 28px;
-  background: var(--card); border: 3px solid #fff;
-  box-shadow: 0 6px 22px rgba(140, 105, 80, .22);
+  margin-left: 14px; padding: 18px 10px 10px 24px;
+  border-left: 2px dashed var(--tan-soft);
 }
 .note-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 2px dashed var(--tan-soft); }
 .note-count { font: 600 14px var(--f-ui); color: var(--brown); }
@@ -1206,10 +1206,9 @@ button.phone:hover img { transform: scale(1.02); }
 @keyframes note-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 860px) {
-  .room-game { grid-template-columns: 1fr; gap: 20px; }
-  .room-frame { padding: 8px; border-radius: 22px; }
+  .room-game { grid-template-columns: 1fr; padding: 8px; border-radius: 22px; }
   .room { border-radius: 14px; }
-  .room-note { position: static; }
+  .room-note { margin: 12px 0 0; padding: 20px 12px 8px; border-left: 0; border-top: 2px dashed var(--tan-soft); }
   .spot { border-radius: 10px; }
   .spot-hint { width: 20px; height: 20px; right: -5px; top: -5px; }
 }
