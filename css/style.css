@@ -254,13 +254,14 @@ a { color: inherit; }
   /* each section fills one screen, content centred */
   min-height: calc(100svh - var(--nav-h)); /* the screen below the nav bar */
   display: flex; align-items: center; justify-content: center;
-  padding: 48px clamp(16px, 4vw, 60px);
+  padding: clamp(56px, 8vh, 96px) clamp(24px, 8vw, 140px);
   scroll-snap-align: start;
 }
 .folder {
   position: relative;
   /* as wide as possible while the whole folder still fits in the screen height */
-  width: min(100%, 1382px, calc((100svh - var(--nav-h) - 96px) * 1382 / 908));
+  /* a little smaller than the screen allows, so it isn't overwhelming */
+  width: min(100%, 1120px, calc((100svh - var(--nav-h) - 170px) * 1382 / 908));
   margin: 0 auto;
   aspect-ratio: 1382 / 908;
   container-type: inline-size;
@@ -352,6 +353,19 @@ a { color: inherit; }
 .btn svg { width: 1.9cqw; height: 1.9cqw; }
 .btn:hover { transform: translateY(-2px); background: var(--brown-dark); }
 
+.learn-more {
+  position: absolute; right: 7.2%; top: 19.6%;   /* right of ABOUT ME, lined up with the resume card */
+  display: inline-flex; align-items: center; gap: .8cqw;
+  padding: .9cqw 2cqw;
+  border: .15cqw solid var(--brown);
+  border-radius: 999px;
+  color: var(--brown);
+  font: 600 max(1.6cqw, 12px) var(--f-ui);
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.learn-more:hover { background: var(--brown); color: #fff; transform: translateY(-2px); }
+.learn-more:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
 .info-bar {
   position: absolute; left: 7.2%; top: 76.5%; width: 85.6%; height: 12.4%;
   display: grid; grid-template-columns: 1.1fr 1.3fr 1fr; align-items: center;
@@ -720,6 +734,7 @@ a { color: inherit; }
 .btn-line { border: 1.5px solid var(--brown); color: var(--brown); }
 .btn-line:hover { background: rgba(128, 102, 81, .08); transform: translateY(-2px); }
 .about-folder { margin-top: clamp(56px, 7vw, 96px); }
+.about-page { min-height: calc(100svh - var(--nav-h) - 80px); }
 @media (max-width: 860px) { .about-intro { grid-template-columns: minmax(0, 1fr); } .about-photo { max-width: 520px; } }
 
 /* ---------- Responsive ---------- */
@@ -757,7 +772,7 @@ a { color: inherit; }
 
   /* About: the portrait folder from the phone design (392×477 artwork);
      positions are % of that artwork, sizes in cqw so it scales as one piece */
-  .about-wrap { padding: 40px 10px; }
+  .about-wrap { padding: 48px 20px; }
   .folder { width: 100%; aspect-ratio: 392 / 477; }
   .folder-bg { display: none; }
   .folder-bg-m { display: block; }
@@ -767,6 +782,7 @@ a { color: inherit; }
   .about-heading .eyebrow-line { width: 12.5cqw; height: .45cqw; }
   .about-heading h2 { font-size: 5.9cqw; margin-top: .6cqw; }
 
+  .learn-more { right: 8.4%; top: 12.4%; padding: 1.4cqw 3.2cqw; border-width: .35cqw; gap: 1.4cqw; font-size: max(2.9cqw, 11px); }
   .card { padding: 4.2cqw 5.4cqw; border-radius: 4.4cqw; border-width: .45cqw; width: 84%; left: 8.4% !important; }
   .card-skills { top: 21%; height: 24.5%; padding-top: 3.4cqw; }
   .card-resume { top: 48.4%; height: 32.4%; }
