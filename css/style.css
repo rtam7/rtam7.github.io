@@ -173,6 +173,16 @@ a { color: inherit; }
   opacity: 0; transform: translateY(14px);
   transition: opacity .15s ease, transform .15s ease;
 }
+.menu-credit {
+  position: absolute; left: 31px; bottom: calc(52px + var(--safe-bottom));
+  margin: 0;
+  font: 600 11px/1.75 var(--f-ui);
+  letter-spacing: .1em;
+  color: var(--tan);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.menu-panel.is-open .menu-credit { opacity: 1; transition: opacity 1.1s ease .75s; }
 .menu-panel.is-open .menu-floral { opacity: 1; transform: none; transition: opacity 1.1s ease .55s, transform 1.1s ease .55s; }
 @media (prefers-reduced-motion: reduce) {
   .menu-panel, .menu-panel *, .menu-panel.is-open, .menu-panel.is-open * { transition: none !important; }

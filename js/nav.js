@@ -20,7 +20,8 @@
       </div>
       <p class="menu-eyebrow">Explore my page <span></span></p>
       <ol class="menu-list"></ol>
-      <img class="menu-floral" src="images/menu-floral.webp" alt="" />`;
+      <img class="menu-floral" src="images/menu-floral.webp" alt="" />
+      <p class="menu-credit">Flowers drawn by<br />Rachel on Procreate</p>`;
     const list = panel.querySelector('.menu-list');
     links.forEach((a, n) => {
       const li = document.createElement('li');
