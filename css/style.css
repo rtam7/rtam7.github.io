@@ -864,7 +864,7 @@ a { color: inherit; }
 .case-section h3 { margin: 0 0 8px; font: 700 18px/1.3 var(--f-display); color: var(--brown); }
 .case-section p, .case-section li { font-size: 16px; line-height: 1.65; color: var(--brown); }
 .case-text p { margin: 0 0 14px; }
-.case-intro { margin: -6px 0 30px; max-width: 720px; color: var(--tan) !important; }
+.case-intro { margin: -6px 0 30px; max-width: 720px; color: var(--brown) !important; }
 .case-quote {
   margin: 0 0 22px !important; padding: 4px 0 4px 26px;
   border-left: 9px solid var(--blue);
@@ -1002,7 +1002,7 @@ a { color: inherit; }
 .sk-btn:disabled { opacity: .3; cursor: default; }
 .sk-btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
 .sk-count { min-width: 5em; text-align: center; font: 600 15px var(--f-ui); color: var(--brown); }
-.sk-hint { margin: 10px 0 40px !important; text-align: center; font-size: 14px !important; color: var(--tan) !important; }
+.sk-hint { margin: 10px 0 40px !important; text-align: center; font-size: 14px !important; color: var(--brown) !important; }
 
 /* the viewer: one sketch at a time over a gray see-through backdrop */
 .lightbox {
