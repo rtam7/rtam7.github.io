@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MTD Connect — Rachel Tam</title>
+  <meta name="description" content="MTD Connect redesign: research, a competitor audit and a clearer fares and accessibility flow. A UX/UI case study by Rachel Tam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&family=Encode+Sans+Expanded:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Libertinus+Mono&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="inner">
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav">
+    <a href="index.html" class="logo" aria-label="Rachel — home">
+      RACHEL
+      <svg class="logo-star" viewBox="0 0 48 34" aria-hidden="true">
+        <path d="M13 9.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L13 24.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 9 L40 1 M25 14 L44 6 M28 18 L42 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul id="site-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html" aria-current="page">My Works</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="about.html">About Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page case">
+    <a class="case-back" href="works.html"><span aria-hidden="true">←</span> All works</a>
+
+    <!-- ===== Intro ===== -->
+    <header class="page-head case-head">
+      <p class="eyebrow">Case study <span class="eyebrow-line"></span></p>
+      <h1>MTD CONNECT</h1>
+      <p class="page-intro">A redesign of MTD Connect, Champaign-Urbana’s on-demand ride app, to make fares and accessibility settings easy to find and understand.</p>
+      <dl class="case-meta">
+        <div><dt>Year</dt><dd>Fall 2026</dd></div>
+        <div><dt>Team</dt><dd>Group project</dd></div>
+        <div><dt>My role</dt><dd>Uber competitor audit; fares and accessibility design</dd></div>
+        <div><dt>Research</dt><dd>Surveys, interviews, usability tasks, A/B testing</dd></div>
+        <div><dt>Platform</dt><dd>Mobile app</dd></div>
+      </dl>
+    </header>
+
+    <figure class="case-cover">
+      <img src="images/mtd/cover.webp" width="1600" height="1200" alt="Three redesigned MTD Connect screens: the account page, fare settings and accessibility, and the accessibility page with an info pop-up." />
+    </figure>
+
+    <!-- ===== Problem ===== -->
+    <section class="case-section">
+      <p class="eyebrow">Overview <span class="eyebrow-line"></span></p>
+      <h2>THE PROBLEM</h2>
+      <div class="case-text">
+        <p class="case-quote">“Like, what does ‘Microtransit concessions’ even mean?”</p>
+        <p>When we asked students to use the current app, turning on wheelchair accessibility and the U of I student fare was the task they struggled with most. The settings were hidden in the profile, and their labels didn’t match what people were looking for.</p>
+        <p>Our group redesigned the app around what riders told us. My part was the fares and accessibility settings: where they live, what they’re called, and how riders turn them on.</p>
+      </div>
+    </section>
+
+    <!-- ===== Research ===== -->
+    <section class="case-section">
+      <p class="eyebrow">What we did <span class="eyebrow-line"></span></p>
+      <h2>RESEARCH</h2>
+      <p class="case-intro">We split the research as a group: a survey to understand how students get around, and interviews with usability tasks in the current app.</p>
+      <div class="case-cards">
+        <article class="case-card">
+          <h3><span class="icon-badge sm" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></span>Survey</h3>
+          <p class="case-stat"><strong>38</strong> responses</p>
+          <ul class="case-list">
+            <li>Habits: preferred transport, other apps, how often and when they ride</li>
+            <li>Experience: safety on transit and on MTD Connect, and their biggest frustration with the app</li>
+            <li>Mostly 18–24, and all students (29% also working)</li>
+          </ul>
+        </article>
+        <article class="case-card">
+          <h3><span class="icon-badge sm" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H11l-4 3.5v-3.5h-.5a2 2 0 0 1-2-2z"/></svg></span>Interviews</h3>
+          <p class="case-stat"><strong>10</strong> UIUC students</p>
+          <ul class="case-list">
+            <li>Questions on how they travel, booking issues and safety at night</li>
+            <li>Three tasks in the current app: book a ride for two, update rider settings, and save favorite places</li>
+            <li>Ages 18–20</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="case-subhead">What riders told us about the settings task</h3>
+      <ul class="case-quotes">
+        <li><blockquote>“Going through the settings… it’s not what you think of when looking for a certain thing.”</blockquote></li>
+        <li><blockquote>“It was difficult because the page was hidden and it had a name and label difficult to understand.”</blockquote></li>
+        <li><blockquote>“I’d still rather use Transit, because at least they label their stuff right.”</blockquote></li>
+      </ul>
+      <p class="case-note">Names are left out to protect participants’ privacy.</p>
+    </section>
+
+    <!-- ===== Competitor audit ===== -->
+    <section class="case-section">
+      <p class="eyebrow">Looking around <span class="eyebrow-line"></span></p>
+      <h2>COMPETITOR AUDIT</h2>
+      <p class="case-intro">We compared MTD Connect with five transit and ride apps. Of the nine features we looked at, MTD Connect only partly offered four and was missing the other five, including saved places and a clear, glance-friendly interface.</p>
+      <button class="zoom case-figure" type="button" data-title="Competitor audit" data-desc="How MTD Connect compares with Moovit, Uber, Transit, Google Maps and Ventra." aria-label="Enlarge the competitor audit table"><img src="images/mtd/audit.webp" width="1600" height="900" alt="Competitor audit table comparing MTD Connect, Moovit, Uber, Transit, Google Maps and Ventra on nine features." loading="lazy" /></button>
+
+      <div class="case-feature case-feature-wide">
+        <button class="zoom case-figure" type="button" data-title="My audit: Uber" data-desc="Strengths, weaknesses and annotated screenshots." aria-label="Enlarge the Uber audit"><img src="images/mtd/uber-audit.webp" width="1400" height="1404" alt="Uber audit board with strengths, weaknesses, notes and annotated screenshots of the safety hub and send-a-ride features." loading="lazy" /></button>
+        <div class="case-text">
+          <p class="eyebrow">My part <span class="eyebrow-line"></span></p>
+          <h3 class="case-subhead">Auditing Uber</h3>
+          <ul class="case-points">
+            <li><strong>Safety up front.</strong> A safety hub with PIN checks, audio recording, emergency contacts and trip sharing helps riders feel safe.</li>
+            <li><strong>Riding for someone else.</strong> “Send a ride” lets you cover a ride for a friend so they get home safely.</li>
+            <li><strong>What to avoid.</strong> “Set location on map” sits at the very end of the search list, so riders who don’t know an address can miss it.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sitemap ===== -->
+    <section class="case-section">
+      <p class="eyebrow">How it fits together <span class="eyebrow-line"></span></p>
+      <h2>SITEMAP</h2>
+      <p class="case-intro">We mapped every screen of the app to see where things live. Fare and accessibility options sat deep inside the user profile, under labels like “Microtransit concessions”.</p>
+      <button class="zoom case-figure" type="button" data-title="Sitemap" data-desc="Every screen in MTD Connect and how they connect." aria-label="Enlarge the sitemap"><img src="images/mtd/sitemap.webp" width="801" height="587" alt="Sitemap of MTD Connect: book a ride, cash, and the menu with user profile, inbox, scheduled rides, history, favorites, promo codes, share, service information and contact us." loading="lazy" /></button>
+    </section>
+
+    <!-- ===== Lo-fi ===== -->
+    <section class="case-section case-feature case-feature-flip">
+      <div class="case-text">
+        <p class="eyebrow">My focus · Fares &amp; accessibility <span class="eyebrow-line"></span></p>
+        <h2>LOW-FIDELITY SKETCHES</h2>
+        <ul class="case-points">
+          <li><strong>A clear menu.</strong> Two buttons, Fares and Accessibility, each with a picture.</li>
+          <li><strong>Fares as toggles.</strong> Each pass gets its own switch, with an info icon that explains the fares.</li>
+          <li><strong>Two options for accessibility.</strong> Several needs (wheelchair, vision, service animal), or just one wheelchair setting.</li>
+        </ul>
+      </div>
+      <button class="zoom case-figure sketch-sheet" type="button" data-title="Lo-fi sketches" data-desc="The settings menu, fares and two options for accessibility." aria-label="Enlarge the lo-fi sketches"><img src="images/mtd/lofi.webp" width="633" height="879" alt="Hand-drawn sketches of the fares and accessibility screens with notes." loading="lazy" /></button>
+    </section>
+
+    <!-- ===== Mid-fi ===== -->
+    <section class="case-section">
+      <p class="eyebrow">My focus · Fares &amp; accessibility <span class="eyebrow-line"></span></p>
+      <h2>MID-FIDELITY</h2>
+      <p class="case-intro">I turned the sketches into gray-box screens to work out the layout before adding colour and icons.</p>
+      <div class="sk-carousel" data-zoom-group>
+        <ol class="sketches shots" tabindex="0" role="region" aria-label="Mid-fidelity screens (use the arrows to move between them; select one to enlarge it)">
+          <li class="shot">
+            <button class="zoom phone" type="button" data-title="Settings menu" data-desc="Two buttons lead to fares and to accessibility." aria-label="Enlarge: Settings menu"><img src="images/mtd/midfi-menu.webp" width="393" height="852" alt="Mid-fidelity fare settings menu" loading="lazy" /></button>
+            <h3>Settings menu</h3><p>Two buttons lead to fares and to accessibility.</p>
+          </li>
+          <li class="shot">
+            <button class="zoom phone" type="button" data-title="Fares" data-desc="One-way fare price up top, then the passes that apply." aria-label="Enlarge: Fares"><img src="images/mtd/midfi-fares.webp" width="393" height="852" alt="Mid-fidelity fares screen" loading="lazy" /></button>
+            <h3>Fares</h3><p>One-way fare price up top, then the passes that apply.</p>
+          </li>
+          <li class="shot">
+            <button class="zoom phone" type="button" data-title="Accessibility" data-desc="Wheelchair, vision and service animals, each with a description." aria-label="Enlarge: Accessibility"><img src="images/mtd/midfi-accessibility.webp" width="393" height="852" alt="Mid-fidelity accessibility screen" loading="lazy" /></button>
+            <h3>Accessibility</h3><p>Wheelchair, vision and service animals, each with a description.</p>
+          </li>
+          <li class="shot">
+            <button class="zoom phone" type="button" data-title="All on one page" data-desc="Fares and accessibility together on a single screen." aria-label="Enlarge: All on one page"><img src="images/mtd/midfi-combined.webp" width="393" height="852" alt="Mid-fidelity combined fares and accessibility screen" loading="lazy" /></button>
+            <h3>All on one page</h3><p>Fares and accessibility together on a single screen.</p>
+          </li>
+          <li class="shot">
+            <button class="zoom phone" type="button" data-title="Account" data-desc="Where the settings live in the profile." aria-label="Enlarge: Account"><img src="images/mtd/midfi-account.webp" width="393" height="852" alt="Mid-fidelity account screen" loading="lazy" /></button>
+            <h3>Account</h3><p>Where the settings live in the profile.</p>
+          </li>
+        </ol>
+        <div class="sk-nav">
+          <button class="sk-btn sk-prev" type="button" aria-label="Previous screens"><span aria-hidden="true">←</span></button>
+          <span class="sk-count" aria-live="polite">1 / 5</span>
+          <button class="sk-btn sk-next" type="button" aria-label="Next screens"><span aria-hidden="true">→</span></button>
+        </div>
+        <p class="sk-hint">Tap or click a screen to see it bigger.</p>
+      </div>
+    </section>
+
+    <!-- ===== A/B ===== -->
+    <section class="case-section">
+      <p class="eyebrow">Testing it <span class="eyebrow-line"></span></p>
+      <h2>A/B TESTING</h2>
+      <p class="case-intro">We tested two ways of organizing the settings in high fidelity.</p>
+      <div class="ab" data-zoom-group>
+        <article class="ab-option">
+          <p class="case-chip">Version A</p>
+          <h3>Two separate pages</h3>
+          <p>A menu with Fare Settings and Accessibility, each opening its own page.</p>
+          <div class="ab-phones">
+            <button class="zoom phone" type="button" data-title="Version A: menu" data-desc="Fare Settings and Accessibility as two buttons." aria-label="Enlarge Version A menu"><img src="images/mtd/ab-split-menu.webp" width="393" height="852" alt="Version A: a menu with Fare Settings and Accessibility buttons" loading="lazy" /></button>
+            <button class="zoom phone" type="button" data-title="Version A: accessibility" data-desc="Its own page, with an icon and description for each need." aria-label="Enlarge Version A accessibility page"><img src="images/mtd/ab-split-accessibility.webp" width="393" height="852" alt="Version A: accessibility page with wheelchair, vision and service animal toggles" loading="lazy" /></button>
+          </div>
+        </article>
+        <article class="ab-option is-chosen">
+          <p class="case-chip">Version B · Chosen</p>
+          <h3>One page</h3>
+          <p>Every fare and accessibility option on one screen, each with its own toggle.</p>
+          <div class="ab-phones">
+            <button class="zoom phone" type="button" data-title="Version B" data-desc="Fares and accessibility together on one page." aria-label="Enlarge Version B"><img src="images/mtd/final-settings.webp" width="393" height="852" alt="Version B: fare settings and accessibility on one page with toggles" loading="lazy" /></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Final ===== -->
+    <section class="case-section">
+      <p class="eyebrow">Final design <span class="eyebrow-line"></span></p>
+      <h2>FARES &amp; ACCESSIBILITY</h2>
+      <p class="case-intro">The settings now have a clear home and plain names, and riders can turn on what applies to them in one place.</p>
+      <ol class="case-screens" data-zoom-group>
+        <li><button class="zoom phone" type="button" data-title="Account" data-desc="“Fare Settings &amp; Accessibility” sits in the account page." aria-label="Enlarge the account screen"><img src="images/mtd/final-account.webp" width="393" height="852" alt="Account screen with a Fare Settings and Accessibility row" loading="lazy" /></button>
+          <h3>Easy to find</h3><p>“Fare Settings &amp; Accessibility” has its own row in the account page, named for what it does.</p></li>
+        <li><button class="zoom phone" type="button" data-title="Fare Settings &amp; Accessibility" data-desc="Every pass and accessibility need with its own toggle." aria-label="Enlarge the fare settings screen"><img src="images/mtd/final-settings.webp" width="393" height="852" alt="Fare settings and accessibility screen with toggles" loading="lazy" /></button>
+          <h3>All in one place</h3><p>Each pass and accessibility need has its own toggle, with icons for wheelchair, vision and service animals.</p></li>
+        <li><button class="zoom popup-shot" type="button" data-title="More information" data-desc="The info icon links to fare and accessibility details on the MTD website." aria-label="Enlarge the info pop-up"><img src="images/mtd/final-info.webp" width="416" height="277" alt="Pop-up: for more information on fares and accessibility, visit the MTD website, with a Learn More button" loading="lazy" /></button>
+          <h3>Help when needed</h3><p>The info icon opens a pop-up that links to fare and accessibility details on the MTD website.</p></li>
+      </ol>
+      <p class="case-note">A student redesign concept, not affiliated with MTD.</p>
+    </section>
+  </main>
+
+  <!-- ===== Ending, on the same cream-to-brown fade as the homepage ===== -->
+  <section class="case-end">
+    <div class="case-next">
+      <p class="eyebrow">Next project <span class="eyebrow-line"></span></p>
+      <h2>KEEPFRESH</h2>
+      <p>A mobile app that tracks the food you have and when it expires.</p>
+      <div class="case-next-actions">
+        <a class="see-more" href="keepfresh.html">View KeepFresh <span aria-hidden="true">→</span></a>
+        <a class="see-more see-more-ghost" href="works.html">See all works</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Rachel Tam · Designed with curiosity</p>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

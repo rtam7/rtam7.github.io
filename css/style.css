@@ -1047,3 +1047,94 @@ a { color: inherit; }
   .lb-next { grid-row: 2; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { .lightbox, .sketch-open img { transition: none; } }
+
+/* ---------- More case-study pieces (MTD Connect) ---------- */
+.case-subhead { margin: 44px 0 18px !important; font: 700 22px/1.25 var(--f-display) !important; color: var(--brown) !important; }
+.case-text .case-subhead { margin-top: 0 !important; }
+.case-stat { margin: 0 0 10px; font-family: var(--f-ui) !important; }
+.case-stat strong { font: 700 34px/1 var(--f-display); color: var(--night); margin-right: 4px; }
+.case-list { margin: 0; padding-left: 18px; }
+.case-list li + li { margin-top: 6px; }
+.case-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.case-quotes blockquote {
+  height: 100%; margin: 0; padding: 22px 24px 22px 26px;
+  border-left: 9px solid var(--blue); border-radius: 0 18px 18px 0;
+  background: #FBF7F0;
+  font-size: 17px; line-height: 1.5; color: var(--night);
+}
+.case-figure {
+  display: block; width: 100%; margin: 0; padding: 12px; cursor: zoom-in;
+  border: 3px solid #fff; border-radius: 26px; background: var(--card);
+  box-shadow: 0 6px 22px rgba(140, 105, 80, .2);
+  transition: transform .25s ease;
+}
+.case-figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.case-figure:hover { transform: translateY(-3px); }
+.case-figure:focus-visible, .zoom:focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
+.case-feature-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 48px; }
+.case-feature-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+.sketch-sheet { padding: 10px; background: #fff; }
+
+button.phone { display: block; width: 100%; padding: 0; cursor: zoom-in; font: inherit; }
+button.phone:hover img { transform: scale(1.02); }
+.phone img { transition: transform .3s ease; }
+
+/* mid-fi row: phone frames instead of cards */
+.sketches.shots { grid-auto-columns: calc((100% - 3 * 24px) / 4); }
+.shot { scroll-snap-align: start; min-width: 0; padding-top: 6px; }
+.shot .phone { width: min(100%, 230px); margin: 0 auto 18px; }
+.shot h3 { margin: 0 4px 4px; font-size: 16px; }
+.shot p { margin: 0 4px; font-size: 14px !important; line-height: 1.45 !important; }
+.sk-carousel.fits .sk-nav { display: none; }
+
+.ab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; }
+.ab-option {
+  padding: 26px 28px 30px; border-radius: 28px;
+  background: var(--card); border: 3px solid #fff;
+  box-shadow: 0 4px 16px rgba(140, 105, 80, .2);
+}
+.ab-option.is-chosen { background: var(--blue); box-shadow: 0 0 18px rgba(159, 186, 208, .9); }
+.ab-option.is-chosen .case-chip { background: #fff; }
+.ab-option h3 { font-size: 20px !important; text-transform: uppercase; }
+.ab-option > p:not(.case-chip) { margin: 0 0 22px; }
+.ab-phones { display: flex; justify-content: center; gap: 22px; }
+.ab-phones .phone { width: min(46%, 210px); }
+.is-chosen .ab-phones .phone { width: min(70%, 210px); }
+
+.popup-shot {
+  display: grid; place-items: center; width: min(100%, 250px); aspect-ratio: 921 / 2000; margin: 0 auto 22px;
+  padding: 0 10px; border: 7px solid var(--night); border-radius: 34px; cursor: zoom-in;
+  /* the pop-up over the dimmed settings screen, as it appears in the app */
+  background: linear-gradient(rgba(30, 30, 30, .5), rgba(30, 30, 30, .5)), url("../images/mtd/final-settings.webp") center / cover;
+  box-shadow: 0 16px 34px rgba(43, 34, 27, .2);
+}
+.popup-shot img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
+.popup-shot:hover img { transform: scale(1.03); }
+
+.case-next { max-width: 720px; margin: 0 auto; text-align: center; }
+.case-next .eyebrow { justify-content: center; font-size: 14px; gap: 18px; color: var(--tan); }
+.case-next .eyebrow-line { width: 80px; height: 2px; background: var(--tan); }
+.case-next h2 { margin: 8px 0 12px; font: 700 clamp(30px, 4vw, 52px)/1.05 var(--f-display); color: var(--cream); }
+.case-next p { margin: 0 0 26px; font-size: 17px; color: #E8DACD; }
+.case-next-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.see-more-ghost { background: none; color: var(--cream); border: 2px solid var(--cream); box-shadow: none; }
+.see-more-ghost:hover { background: rgba(244, 234, 225, .12); }
+
+/* the viewer, for wide images like tables and maps */
+.lightbox.wide .lb-img { width: 100%; height: auto; max-height: 76svh; }
+.lightbox.single .lb-btn { visibility: hidden; }
+
+@media (max-width: 860px) {
+  .case-quotes { grid-template-columns: 1fr; gap: 16px; }
+  .case-feature-wide, .case-feature-flip { grid-template-columns: 1fr; }
+  .case-feature-flip .sketch-sheet { order: 2; width: min(100%, 420px); margin: 0 auto; }
+  .sketches.shots { grid-auto-columns: 42%; }
+  .ab { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .sketches.shots { grid-auto-columns: 62%; }
+  .case-screens .popup-shot { border-radius: 24px; }
+  .lightbox.single { grid-template-columns: 1fr; }
+  .lightbox.single .lb-btn { display: none; }
+}
+.case-next-left { justify-content: flex-start; margin-top: 8px; }
