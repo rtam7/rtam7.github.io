@@ -2,6 +2,7 @@
    Rachel Tam — Portfolio
    ========================================================== */
 :root {
+  --nav-h: 78px;
   --cream: #F4E9E0;
   --card: #F3E8DF;
   --ink: #2A1F19;
@@ -20,7 +21,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; scroll-padding-top: var(--nav-h); }
 body {
   margin: 0;
   background: var(--cream);
@@ -33,14 +34,21 @@ a { color: inherit; }
 
 /* ---------- Nav ---------- */
 .nav {
-  scroll-snap-align: start;
+  /* stays at the top of the screen while scrolling */
+  position: sticky; top: 0; z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 40px clamp(24px, 6vw, 108px) 0;
-  max-width: 1728px;
-  margin: 0 auto;
+  min-height: var(--nav-h);
+  padding: 12px max(clamp(24px, 6vw, 108px), calc((100% - 1728px) / 2 + 108px));
+  background: rgba(244, 233, 224, .88);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  transition: background .3s ease, color .3s ease, box-shadow .3s ease;
 }
+.nav.is-scrolled { box-shadow: 0 2px 18px rgba(90, 68, 52, .12); }
+/* light text when the bar sits over the dark contact section */
+.nav.is-dark { background: rgba(87, 69, 55, .9); color: var(--cream); box-shadow: 0 2px 18px rgba(0, 0, 0, .25); }
 .logo {
   display: inline-flex;
   align-items: flex-end;
@@ -91,8 +99,9 @@ a { color: inherit; }
   gap: clamp(32px, 4vw, 72px);
   max-width: 1728px;
   margin: 0 auto;
-  /* fill the first screen together with the nav (~78px) */
-  min-height: calc(100svh - 78px);
+  /* fill the first screen together with the nav (--nav-h) */
+  min-height: calc(100svh - var(--nav-h));
+  scroll-snap-align: start;
   padding: 32px clamp(24px, 6vw, 100px) 72px;
 }
 .hero-photo {
@@ -140,7 +149,7 @@ a { color: inherit; }
 .about-wrap {
   background: linear-gradient(to bottom, var(--cream) 0%, #E9DCD1 20%, #B9A797 55%, #8A7464 80%, var(--brown-dark) 100%);
   /* each section fills one screen, content centred */
-  min-height: 100svh;
+  min-height: calc(100svh - var(--nav-h)); /* the screen below the nav bar */
   display: flex; align-items: center; justify-content: center;
   padding: 48px clamp(16px, 4vw, 60px);
   scroll-snap-align: start;
@@ -148,7 +157,7 @@ a { color: inherit; }
 .folder {
   position: relative;
   /* as wide as possible while the whole folder still fits in the screen height */
-  width: min(100%, 1382px, calc((100svh - 96px) * 1382 / 908));
+  width: min(100%, 1382px, calc((100svh - var(--nav-h) - 96px) * 1382 / 908));
   margin: 0 auto;
   aspect-ratio: 1382 / 908;
   container-type: inline-size;
@@ -283,12 +292,12 @@ a { color: inherit; }
 /* ---------- Contact (envelope) ---------- */
 .contact {
   background: var(--brown-dark);
-  min-height: calc(100svh - 57px); /* plus the footer = one full screen */
+  min-height: calc(100svh - var(--nav-h) - 57px); /* plus the footer = the screen below the nav */
   display: flex; align-items: center; justify-content: center;
   padding: 48px 24px;
   scroll-snap-align: start;
 }
-.desk { position: relative; width: min(100%, 900px, calc((100svh - 200px) * 900 / 560)); margin: 0 auto; aspect-ratio: 900 / 560; container-type: inline-size; }
+.desk { position: relative; width: min(100%, 900px, calc((100svh - var(--nav-h) - 140px) * 900 / 560)); margin: 0 auto; aspect-ratio: 900 / 560; container-type: inline-size; }
 
 .note {
   position: absolute; left: 60%; top: 0; width: 28%; height: 92%;
@@ -387,7 +396,8 @@ a { color: inherit; }
 }
 
 @media (max-width: 860px) {
-  .nav { padding-top: 24px; flex-wrap: wrap; gap: 16px; }
+  :root { --nav-h: 96px; }
+  .nav { flex-wrap: wrap; gap: 10px 16px; }
   .logo { font-size: 26px; }
   .nav a:not(.logo) { font-size: 17px; }
   .nav ul { gap: 22px; }

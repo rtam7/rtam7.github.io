@@ -163,5 +163,28 @@
     <p>© 2026 Rachel Tam · Designed with curiosity</p>
   </footer>
 
+  <script>
+    {
+      // Nav bar: shadow once scrolled; light text once the dark contact section reaches it
+      const nav = document.querySelector('.nav');
+      const contact = document.querySelector('#contact');
+      const homeLink = nav.querySelector('a[href="index.html"]:not(.logo)');
+      const aboutLink = nav.querySelector('a[href="#about"]');
+      const update = () => {
+        const h = nav.offsetHeight;
+        nav.classList.toggle('is-scrolled', scrollY > 4);
+        const r = contact.getBoundingClientRect();
+        nav.classList.toggle('is-dark', r.top <= h + 1 && r.bottom > h / 2);
+        // underline the link for the section under the bar
+        const about = document.querySelector('#about').getBoundingClientRect();
+        const inAbout = about.top <= h + 1 && about.bottom > h + 1;
+        homeLink.toggleAttribute('aria-current', about.top > h + 1);
+        aboutLink.toggleAttribute('aria-current', inAbout);
+      };
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    }
+  </script>
 </body>
 </html>
