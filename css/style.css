@@ -1138,3 +1138,5 @@ button.phone:hover img { transform: scale(1.02); }
   .lightbox.single .lb-btn { display: none; }
 }
 .case-next-left { justify-content: flex-start; margin-top: 8px; }
+.case-next-after { margin-top: 120px; padding-top: 64px; border-top: 1.5px solid rgba(200, 171, 145, .35); }
+.case-demo .phone video { object-fit: cover; }
