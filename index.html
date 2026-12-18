@@ -165,20 +165,35 @@
 
   <script>
     {
-      // Nav bar: shadow once scrolled; light text once the dark contact section reaches it
+      // Nav bar fades from cream to brown as it passes over the darkening
+      // bottom of the About section, and back to cream on the way up.
       const nav = document.querySelector('.nav');
-      const contact = document.querySelector('#contact');
+      const about = document.querySelector('#about');
       const homeLink = nav.querySelector('a[href="index.html"]:not(.logo)');
       const aboutLink = nav.querySelector('a[href="#about"]');
+      // same colour stops as the About section's background gradient
+      const stops = [[0, [244, 233, 224]], [.2, [233, 220, 209]], [.55, [185, 167, 151]], [.8, [138, 116, 100]], [1, [87, 69, 55]]];
+      const colourAt = f => {
+        f = Math.min(1, Math.max(0, f));
+        for (let k = 1; k < stops.length; k++) {
+          const [f1, c1] = stops[k], [f0, c0] = stops[k - 1];
+          if (f <= f1) {
+            const t = (f - f0) / (f1 - f0);
+            return c0.map((v, n) => Math.round(v + (c1[n] - v) * t));
+          }
+        }
+      };
       const update = () => {
         const h = nav.offsetHeight;
-        nav.classList.toggle('is-scrolled', scrollY > 4);
-        const r = contact.getBoundingClientRect();
-        nav.classList.toggle('is-dark', r.top <= h + 1 && r.bottom > h / 2);
+        const a = about.getBoundingClientRect();
+        // where the bar's bottom edge sits within the About section (0 = top, 1 = bottom),
+        // so the bar always matches the colour just beneath it
+        const [r, g, b] = colourAt((h - a.top) / a.height);
+        nav.style.background = `rgba(${r}, ${g}, ${b}, .92)`;
+        nav.classList.toggle('is-dark', 0.299 * r + 0.587 * g + 0.114 * b < 150);
         // underline the link for the section under the bar
-        const about = document.querySelector('#about').getBoundingClientRect();
-        const inAbout = about.top <= h + 1 && about.bottom > h + 1;
-        homeLink.toggleAttribute('aria-current', about.top > h + 1);
+        const inAbout = a.top <= h + 1 && a.bottom > h + 1;
+        homeLink.toggleAttribute('aria-current', a.top > h + 1);
         aboutLink.toggleAttribute('aria-current', inAbout);
       };
       addEventListener('scroll', update, { passive: true });
