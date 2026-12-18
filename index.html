@@ -29,7 +29,7 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="works.html">My Works</a></li>
         <li><a href="playground.html">Playground</a></li>
-        <li><a href="#about">About Me</a></li>
+        <li><a href="about.html">About Me</a></li>
       </ul>
     </nav>
   </header>
@@ -225,9 +225,6 @@
       // the page behind it turns brown, and back again on the way up.
       const nav = document.querySelector('.nav');
       const about = document.querySelector('#about');
-      const homeLink = nav.querySelector('a[href="index.html"]:not(.logo)');
-      const aboutLink = nav.querySelector('a[href="#about"]');
-      const works = document.querySelector('#works');
       // same colour stops as the About section's background gradient
       const stops = [[0, [244, 234, 225]], [.2, [232, 220, 209]], [.55, [185, 167, 151]], [.8, [128, 102, 81]], [1, [82, 68, 56]]];
       const ink = [43, 34, 27], cream = [244, 234, 225];
@@ -252,12 +249,6 @@
         nav.style.color = `rgb(${ink.map((v, n) => Math.round(v + (cream[n] - v) * t))})`;
         // fill the bar with the page's own colour (the CSS adds the blur and soft edge)
         nav.style.setProperty('--nav-bg', `${r}, ${g}, ${b}`);
-        // underline the link for the section under the bar
-        const w = works.getBoundingClientRect();
-        const inWorks = w.top <= h + 1;
-        const inAbout = a.top <= h + 1 && !inWorks;
-        homeLink.toggleAttribute('aria-current', a.top > h + 1);
-        aboutLink.toggleAttribute('aria-current', inAbout);
       };
       addEventListener('scroll', update, { passive: true });
       addEventListener('resize', update);
