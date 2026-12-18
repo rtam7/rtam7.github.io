@@ -2,6 +2,10 @@
    Rachel Tam — Portfolio
    ========================================================== */
 :root {
+  --night: #2B221B;   /* name, nav text and phone menu */
+  /* phones with a notch / camera island: keep content clear of it (needs viewport-fit=cover) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --nav-h: 78px;
   --cream: #F4E9E0;
   --card: #F3E8DF;
@@ -40,7 +44,8 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   min-height: var(--nav-h);
-  padding: 12px max(clamp(24px, 6vw, 108px), calc((100% - 1728px) / 2 + 108px));
+  padding: calc(12px + var(--safe-top)) max(clamp(24px, 6vw, 108px), calc((100% - 1728px) / 2 + 108px)) 12px;
+  color: var(--night);
   isolation: isolate;
   --nav-bg: 244, 233, 224; /* set by the script to the page colour behind the bar */
 }
@@ -102,15 +107,33 @@ a { color: inherit; }
   position: fixed; inset: 0; z-index: 200;
   display: none;
   flex-direction: column;
-  padding: 40px 24px 0;
+  padding: calc(40px + var(--safe-top)) 24px var(--safe-bottom);
   overflow: hidden;
-  background: #524438;
+  background: var(--night);
   color: var(--cream);
-  opacity: 0;
-  transition: opacity .25s ease;
 }
-@media (max-width: 700px) { .menu-panel { display: flex; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; } }
-.menu-panel.is-open { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+/* slides in from the left; text and flowers fade in after it */
+@media (max-width: 700px) {
+  .menu-panel {
+    display: flex; visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform .38s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .38s;
+  }
+}
+.menu-panel.is-open { visibility: visible; transform: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.menu-top, .menu-eyebrow, .menu-list li {
+  opacity: 0; transform: translateX(-16px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+.menu-panel.is-open .menu-top,
+.menu-panel.is-open .menu-eyebrow,
+.menu-panel.is-open .menu-list li {
+  opacity: 1; transform: none;
+  transition: opacity .45s ease var(--d), transform .45s ease var(--d);
+}
+.menu-top { --d: .22s; }
+.menu-eyebrow { --d: .3s; }
+.menu-list li { --d: calc(.36s + var(--i, 0) * .07s); }
 .menu-top { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
 .menu-top .logo { font-size: 24px; }
 .menu-top .logo-star { width: 34px; height: 25px; margin-bottom: 4px; }
@@ -141,11 +164,18 @@ a { color: inherit; }
 }
 .menu-num { width: 11px; font: 600 9px var(--f-head); letter-spacing: .04em; color: #C8AB91; }
 .menu-floral {
-  position: absolute; right: 0; bottom: 6px;
-  width: min(55.5vw, 300px);
+  position: absolute; right: 0; bottom: calc(6px + var(--safe-bottom));
+  /* on short screens, shrink so the flowers stay below the links */
+  width: min(55.5vw, 300px, (100svh - 380px) * .458);
   pointer-events: none;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .15s ease, transform .15s ease;
 }
-@media (prefers-reduced-motion: reduce) { .menu-panel { transition: none !important; } }
+.menu-panel.is-open .menu-floral { opacity: 1; transform: none; transition: opacity 1.1s ease .55s, transform 1.1s ease .55s; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel, .menu-panel *, .menu-panel.is-open, .menu-panel.is-open * { transition: none !important; }
+  .menu-panel { transform: none; }
+}
 
 /* ---------- Shared eyebrow ---------- */
 .eyebrow {
@@ -191,6 +221,7 @@ a { color: inherit; }
   font-size: clamp(44px, 4.3vw, 72px);
   line-height: 1.05;
   letter-spacing: -.005em;
+  color: var(--night);
 }
 .role-pill {
   display: inline-block;
@@ -477,7 +508,7 @@ a { color: inherit; }
   transform: translate(-50%, -50%);
   white-space: nowrap;
   font-family: "Special Elite", "Courier New", monospace;
-  font-size: max(3.6cqw, 14px);
+  font-size: clamp(16px, 1.45vw, 24px);  /* same size as the bio */
   color: #4E3A2C;
   letter-spacing: .02em;
   pointer-events: none;
@@ -511,7 +542,7 @@ a { color: inherit; }
 .works.show-works .works-papers { display: grid; }
 .works.show-works .scene { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
 .papers-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-.papers-head h2 { margin: 0; font: 700 clamp(28px, 3.4vw, 48px)/1 var(--f-round); color: var(--cream); }
+.papers-head h2 { margin: 0; font: 600 clamp(26px, 3vw, 44px)/1 "Encode Sans Expanded", var(--f-head); color: var(--cream); }
 .close-letter {
   padding: 10px 18px;
   min-height: 44px;
@@ -525,7 +556,41 @@ a { color: inherit; }
 }
 .close-letter:hover { background: rgba(244, 233, 224, .12); }
 .close-letter:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
-.papers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.works.show-works .works-papers { grid-template-columns: minmax(0, 1fr); }
+/* case studies: a sideways row, three to a screen (one on phones), moved with the arrows */
+.papers-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 56px) / 3);
+  gap: 28px;
+  padding: 14px 8px 22px;
+  margin: -14px -8px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+  scrollbar-width: none;
+}
+.papers-track::-webkit-scrollbar { display: none; }
+.papers-track:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; border-radius: 8px; }
+.papers-track > .paper { min-width: 0; scroll-snap-align: start; }
+.papers-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 6px; }
+.papers-nav[hidden] { display: none; }
+.pn-btn {
+  display: grid; place-items: center;
+  width: 48px; height: 48px;
+  border: 1.5px solid rgba(244, 233, 224, .6);
+  border-radius: 50%;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  transition: background .2s ease, opacity .2s ease;
+}
+.pn-btn svg { width: 22px; height: 22px; }
+.pn-btn:hover:not(:disabled) { background: rgba(244, 233, 224, .14); }
+.pn-btn:disabled { opacity: .3; cursor: default; }
+.pn-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.pn-count { min-width: 3.5em; text-align: center; font: 600 15px var(--f-head); color: var(--cream); }
 .paper {
   display: flex; flex-direction: column; gap: 10px;
   padding: 18px 18px 22px;
@@ -573,7 +638,7 @@ a { color: inherit; }
   color: #CDBBAA;
   text-align: center;
   font-size: 14px;
-  padding: 0 0 40px;
+  padding: 0 0 calc(40px + var(--safe-bottom));
 }
 .footer p { margin: 0; }
 
@@ -595,13 +660,16 @@ a { color: inherit; }
 
 @media (max-width: 860px) {
   /* hero: words first, then the photo (phone design) */
-  .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; gap: 44px; }
+  /* the whole intro (hello → photo) sits together in the middle of the screen */
+  .hero { grid-template-columns: 1fr; align-content: center; padding-top: 24px; padding-bottom: 40px; gap: 28px; }
   .hero-text { order: -1; }
   .hero-photo { max-width: 560px; width: 100%; margin: 0 auto; }
 }
 
 @media (max-width: 700px) {
-  :root { --nav-h: 68px; }
+  /* extra room at the top for the camera / status bar */
+  :root { --nav-h: calc(76px + var(--safe-top)); }
+  .nav { padding-top: calc(16px + var(--safe-top)); }
   .logo { font-size: 24px; }
   .logo-star { width: 34px; height: 25px; margin-bottom: 4px; }
 
@@ -657,6 +725,8 @@ a { color: inherit; }
   .info-bar dt { font-size: max(1.9cqw, 8px); }
   .info-bar dd { font-size: max(2.6cqw, 10.5px); margin-top: .6cqw; }
 
+  /* My Works: one case study at a time, arrows underneath */
+  .papers-track { grid-auto-columns: 100%; gap: 24px; }
   /* My Works: title starts at the envelope's left edge on phones */
   .works { padding: 40px 16px; }
   .stage { --letter-w: min(100vw - 32px, 520px); }

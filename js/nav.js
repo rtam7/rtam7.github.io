@@ -24,6 +24,7 @@
     const list = panel.querySelector('.menu-list');
     links.forEach((a, n) => {
       const li = document.createElement('li');
+      li.style.setProperty('--i', n);   // staggers the fade-in
       const link = document.createElement('a');
       link.href = a.getAttribute('href');
       const num = document.createElement('span');
