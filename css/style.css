@@ -174,7 +174,7 @@ a { color: inherit; }
   transition: opacity .15s ease, transform .15s ease;
 }
 .menu-credit {
-  position: absolute; left: 31px; bottom: calc(52px + var(--safe-bottom));
+  position: absolute; left: 31px; bottom: calc(110px + var(--safe-bottom));
   margin: 0;
   font: 600 11px/1.75 var(--f-ui);
   letter-spacing: .1em;
