@@ -39,6 +39,7 @@
       <p class="eyebrow">Case file #0001 <span class="eyebrow-line"></span></p>
       <h1>THE CASE OF RACHEL TAM</h1>
       <p class="page-intro">A designer studying Information Science at UIUC, based in Chicago. That much we know. Search her room for six clues, pin them to the evidence board, then make your deduction.</p>
+      <button class="skip-case" type="button" data-go="case-2">Skip the case file <span aria-hidden="true">↓</span></button>
     </header>
 
     <section class="room-game" aria-label="Detective game: search the room for clues about Rachel">
@@ -268,6 +269,48 @@
           </ol>
         </div>
       </aside>
+    </section>
+
+    <!-- Case file #0002: Rachel introduces herself. Opens once the case is closed, or straight away with "Skip the case file". -->
+    <section class="case-two" id="case-2" aria-labelledby="case-2-title" hidden>
+      <header class="page-head">
+        <p class="eyebrow">Case file #0002 <span class="eyebrow-line"></span></p>
+        <h2 id="case-2-title" tabindex="-1">IN HER OWN WORDS</h2>
+      </header>
+
+      <article class="dossier">
+        <figure class="dossier-photo">
+          <span class="dossier-clip" aria-hidden="true"></span>
+          <img src="images/portrait.jpg" alt="Rachel Tam sitting on a curb at night in a blue sweatsuit" />
+          <figcaption>Subject: Rachel Tam</figcaption>
+        </figure>
+
+        <div class="dossier-text">
+          <p class="dossier-hi">Hi, I’m Rachel!</p>
+          <p>I’m a UX/UI designer studying Information Science at UIUC, based in Chicago. I got into UX/UI because I love hands-on projects and watching my ideas come to life. Driven by curiosity, I aim to create thoughtful designs that make user experiences smoother and more enjoyable.</p>
+          <p>When I’m not designing, I’m usually drawing on my iPad, watching a kdrama or cdrama, reading manhwa, or trying out a new food spot. And I have two cats, Sora and Miso.</p>
+
+          <dl class="dossier-facts">
+            <div><dt>Based in</dt><dd>Chicago, IL</dd></div>
+            <div><dt>Studying</dt><dd>Information Science, UIUC</dd></div>
+            <div><dt>Skills</dt><dd>
+              <ul class="dossier-chips">
+                <li>UX Research</li><li>Wireframing</li><li>Prototyping</li><li>UI Design</li><li>Figma</li>
+              </ul>
+            </dd></div>
+          </dl>
+
+          <div class="dossier-actions">
+            <a class="btn-pill" href="works.html">See my works <span aria-hidden="true">→</span></a>
+            <a class="btn-ghost" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+          </div>
+        </div>
+
+        <figure class="dossier-associates">
+          <img src="images/cats.jpg" alt="Sora and Miso, two tabby cats, cuddled up together" />
+          <figcaption>Known associates: Sora &amp; Miso</figcaption>
+        </figure>
+      </article>
     </section>
   </main>
 

@@ -83,18 +83,34 @@
     }
   }));
 
+  // case file #0002: Rachel's own introduction, opened after the deduction or by skipping the game
+  const caseTwo = document.getElementById('case-2');
+  const skip = document.querySelector('.skip-case');
+  const openCaseTwo = (scroll = true) => {
+    caseTwo.hidden = false;
+    if (skip) skip.hidden = true;
+    requestAnimationFrame(() => caseTwo.classList.add('is-open'));
+    if (!scroll) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    caseTwo.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    caseTwo.querySelector('h2').focus({ preventScroll: true });
+  };
+  if (skip) skip.addEventListener('click', () => openCaseTwo());
+  if (location.hash === '#case-2') openCaseTwo(false);
+
   // the board's cards reopen their clue; the buttons in the note run the deduction
   game.addEventListener('click', e => {
     const card = e.target.closest('.clue-card');
     if (card) { showClue(card.dataset.clue); return; }
     if (e.target.closest('[data-go="deduce"]')) { render(deduction()); return; }
+    if (e.target.closest('[data-go="case-2"]')) { openCaseTwo(); return; }
     const pick = e.target.closest('.deduce button');
     if (!pick) return;
     if (pick.dataset.answer === 'yes') {
       game.classList.add('solved');
       render(`<p class="note-eyebrow">Case closed</p><h2>Correct, detective!</h2>
-        <p>Rachel designs because she loves hands-on projects and watching her ideas come to life. Now see the evidence for yourself.</p>
-        <a class="btn-pill" href="works.html">See my works <span aria-hidden="true">→</span></a>`);
+        <p>Rachel designs because she loves hands-on projects and watching her ideas come to life. One more file to open: this time, she tells it herself.</p>
+        <button class="btn-pill" type="button" data-go="case-2">Open case file #0002 <span aria-hidden="true">→</span></button>`);
     } else {
       pick.disabled = true;
       pick.classList.add('wrong');
