@@ -841,28 +841,20 @@ a { color: inherit; }
 }
 .case-back:hover { background: var(--brown); color: #fff; transform: translateY(-2px); }
 .case-back:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
-.case-head { margin-bottom: 40px; }
-.case-head .role-pill { padding: 10px 34px; font-size: 18px; box-shadow: 0 0 12px 2px rgba(189, 209, 220, .9); }
-.case-head .tagline { margin: 28px 0 0; font-size: 19px; }
-
-/* the same blue bar with a dashed inner line as the homepage folder */
+.case-head { margin-bottom: 36px; }
 .case-meta {
-  position: relative;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px;
-  margin: 36px 0 0; padding: 22px 34px;
-  border-radius: 20px; background: var(--blue);
-  box-shadow: 0 0 16px rgba(159, 186, 208, .9);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 32px;
+  margin: 32px 0 0; padding: 22px 0 0; border-top: 2px solid var(--tan-soft);
 }
-.case-meta::before { content: ""; position: absolute; inset: 7px; border: 2px dashed #fff; border-radius: 14px; pointer-events: none; }
-.case-meta dt { font: 600 12px var(--f-ui); text-transform: uppercase; letter-spacing: .04em; color: var(--night); }
-.case-meta dd { margin: 5px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.case-meta dt { font: 700 12px var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--tan); }
+.case-meta dd { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--night); }
 
 .case-cover { margin: 0; padding: 14px; border-radius: 30px; background: var(--card); border: 3px solid #fff;
   box-shadow: 0 6px 22px rgba(140, 105, 80, .22); }
 .case-cover img { display: block; width: 100%; height: auto; border-radius: 20px; }
 
 .case-section { padding: 84px 0 0; }
-.case-section > .eyebrow, .case-text > .eyebrow { font-size: 14px; gap: 18px; margin-bottom: 4px; }
+.case-section .eyebrow { font-size: 14px; gap: 18px; margin-bottom: 4px; color: var(--tan); }
 .case-section .eyebrow-line { width: 110px; height: 2px; }
 .case-section h2 {
   margin: 0 0 22px;
@@ -872,7 +864,7 @@ a { color: inherit; }
 .case-section h3 { margin: 0 0 8px; font: 700 18px/1.3 var(--f-display); color: var(--brown); }
 .case-section p, .case-section li { font-size: 16px; line-height: 1.65; color: var(--brown); }
 .case-text p { margin: 0 0 14px; }
-.case-intro { margin: -6px 0 30px; max-width: 720px; }
+.case-intro { margin: -6px 0 30px; max-width: 720px; color: var(--tan) !important; }
 .case-quote {
   margin: 0 0 22px !important; padding: 4px 0 4px 26px;
   border-left: 9px solid var(--blue);
@@ -897,9 +889,9 @@ a { color: inherit; }
 
 .case-system { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 40px; margin: 0; padding: 0; list-style: none; }
 .case-system > li { position: relative; }
-.case-system > li.is-core { background: var(--brown-dark); border-color: var(--brown); }
-.case-system > li.is-core li { color: var(--cream); }
-.case-system > li.is-core .case-chip { background: var(--brown); color: var(--cream); }
+.case-system > li.is-core { background: var(--tan); }
+.case-system > li.is-core li { color: var(--brown-dark); }
+.case-system > li.is-core .case-chip { background: var(--cream); color: var(--brown); }
 .case-system > li + li::before {
   content: "→"; position: absolute; left: -32px; top: 50%; transform: translateY(-50%);
   font: 700 22px var(--f-ui); color: var(--tan);
@@ -959,7 +951,6 @@ a { color: inherit; }
 .case-end + .footer { background: var(--brown-dark); }
 
 @media (max-width: 860px) {
-  .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px 24px; }
   .case-system { grid-template-columns: 1fr; gap: 40px; }
   .case-system > li + li::before { content: "↓"; left: 50%; top: -34px; transform: translateX(-50%); }
   .case-flow { grid-template-columns: 1fr; gap: 26px; }
