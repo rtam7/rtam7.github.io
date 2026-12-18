@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Playground — Rachel Tam</title>
   <meta name="description" content="Rachel Tam’s art, hobbies and the new skills she picks up outside design work." />
+  <meta name="robots" content="noai, noimageai" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&family=Encode+Sans+Expanded:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Libertinus+Mono&family=Special+Elite&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="inner">
+<body class="inner protect-art">
 
   <!-- ===== Navigation ===== -->
   <header class="nav">
@@ -45,17 +46,18 @@
     <div class="play-grid" data-zoom-group>
       <figure class="play-tile">
         <button class="play-img play-open zoom" type="button" data-full="images/playground/sailor-moon.webp" data-title="Sailor Moon fan art" data-desc="Trying out a new art style and colouring style. 2026">
-          <img src="images/playground/sailor-moon-thumb.webp" width="900" height="900" alt="Fan art of Sailor Moon as Princess Serenity, looking back over her shoulder with sunlight through leaves" loading="lazy" />
+          <img draggable="false" src="images/playground/sailor-moon-thumb.webp" width="900" height="900" alt="Fan art of Sailor Moon as Princess Serenity, looking back over her shoulder with sunlight through leaves" loading="lazy" />
         </button>
         <figcaption><span class="play-tag">Fan art</span>Sailor Moon</figcaption>
       </figure>
       <figure class="play-tile">
         <button class="play-img play-open zoom" type="button" data-full="images/playground/misa.webp" data-title="Misa fan art, Death Note" data-desc="Testing colours and posing. 2026">
-          <img src="images/playground/misa-thumb.webp" width="900" height="1288" alt="Fan art of Misa from Death Note crouching in a black lace dress, with white wings in a beam of light" loading="lazy" />
+          <img draggable="false" src="images/playground/misa-thumb.webp" width="900" height="1288" alt="Fan art of Misa from Death Note crouching in a black lace dress, with white wings in a beam of light" loading="lazy" />
         </button>
         <figcaption><span class="play-tag">Fan art</span>Misa, Death Note</figcaption>
       </figure>
     </div>
+    <p class="art-rights">© 2026 Rachel Tam. These drawings are my own work. Please don’t repost, edit or use it (including for AI training) without my permission.</p>
   </main>
 
   <footer class="footer footer-light">
@@ -65,5 +67,6 @@
   <script src="js/nav.js"></script>
   <script src="js/reveal.js"></script>
   <script src="js/case.js"></script>
+  <script src="js/protect.js"></script>
 </body>
 </html>

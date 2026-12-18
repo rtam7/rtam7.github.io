@@ -1397,3 +1397,9 @@ a.case-file:hover .case-file-photo img { scale: 1.05; }
 .play-open:hover img { scale: 1.03; }
 .play-open:focus-visible { outline: 2px solid var(--brown-dark); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .play-open img { transition: none; } }
+
+/* Playground: no long-press save menu, text selection or dragging on the artwork */
+.protect-art .play-grid img, .protect-art .lightbox img {
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none;
+}
+.art-rights { margin: 40px 0 0; max-width: 640px; font: 500 14px/1.6 var(--f-ui); color: var(--brown); }
