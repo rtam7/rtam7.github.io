@@ -7,7 +7,7 @@
   <meta name="description" content="Rachel Tam is a UX/UI designer studying Information Science at UIUC." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;500&family=Exo+2:wght@500;600&family=Gilda+Display&family=Nunito:wght@600;700;800&family=Open+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Aleo:wght@400;500&family=Exo+2:wght@500;600&family=Gilda+Display&family=Nunito:wght@600;700;800&family=Open+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -138,24 +138,12 @@
       </div>
     </section>
 
-    <!-- ===== Contact (envelope) ===== -->
+    <!-- ===== Letter: links to Works ===== -->
     <section class="contact" id="contact">
-      <div class="desk">
-        <div class="note" aria-hidden="true">
-          <span class="pin"></span>
-        </div>
-
-        <a class="envelope" href="mailto:hello@example.com" aria-label="Email Rachel">
-          <svg class="env-lines" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M6 6 L200 132 L394 6" fill="none" stroke="#8A6448" stroke-width="2.2"/>
-          </svg>
-          <span class="seal" aria-hidden="true"><span></span></span>
-          <span class="stamp" aria-hidden="true"><img src="images/cats.jpg" alt="" /></span>
-          <span class="env-label">Let’s connect</span>
-        </a>
-
-        <div class="grid-paper" aria-hidden="true"></div>
-      </div>
+      <a class="letter" href="works.html" aria-label="Click to see my works">
+        <img src="images/letter.png" alt="" width="402" height="252" />
+        <span class="typed" aria-hidden="true"><span class="typed-ghost">click to see my works</span><span class="typed-line"><span class="typed-text" data-text="click to see my works">click to see my works</span><span class="caret"></span></span></span>
+      </a>
     </section>
   </main>
 
@@ -203,6 +191,31 @@
       addEventListener('scroll', update, { passive: true });
       addEventListener('resize', update);
       update();
+    }
+  </script>
+  <script>
+    {
+      // Typewriter on the letter: types the line, pauses, erases, repeats
+      // while the section is on screen.
+      const el = document.querySelector('.typed-text');
+      const text = el.dataset.text;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let i = 0, dir = 1, timer = null;
+      const tick = () => {
+        i += dir;
+        el.textContent = text.slice(0, i);
+        let wait = dir > 0 ? 75 + Math.random() * 60 : 35;
+        if (i >= text.length) { dir = -1; wait = 2600; }
+        else if (i <= 0) { dir = 1; wait = 700; }
+        timer = setTimeout(tick, wait);
+      };
+      if (!still) {
+        el.textContent = '';
+        new IntersectionObserver(([e]) => {
+          clearTimeout(timer);
+          if (e.isIntersecting) { i = 0; dir = 1; el.textContent = ''; timer = setTimeout(tick, 400); }
+        }, { threshold: 0.4 }).observe(document.querySelector('.letter'));
+      }
     }
   </script>
 </body>
