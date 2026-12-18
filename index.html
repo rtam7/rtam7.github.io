@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rachel Tam — UX/UI Designer</title>
+  <meta name="description" content="Rachel Tam is a UX/UI designer studying Information Science at UIUC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;500&family=Exo+2:wght@500;600&family=Gilda+Display&family=Nunito:wght@600;700;800&family=Open+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav">
+    <a href="index.html" class="logo" aria-label="Rachel — home">
+      RACHEL
+      <svg class="logo-star" viewBox="0 0 48 34" aria-hidden="true">
+        <path d="M13 9.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L13 24.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 9 L40 1 M25 14 L44 6 M28 18 L42 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+      <div class="hero-photo">
+        <img src="images/portrait.jpg" alt="Rachel Tam sitting on a curb at night in a blue sweatsuit" />
+      </div>
+
+      <div class="hero-text">
+        <p class="eyebrow">Hello&nbsp;&nbsp;I’m <span class="eyebrow-line"></span></p>
+        <h1>RACHEL TAM</h1>
+        <p class="role-pill">UX/ UI Designer</p>
+        <blockquote class="tagline">
+          Driven by curiosity, I aim to create thoughtful designs that make user
+          experiences smoother and more enjoyable.
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===== About (folder) ===== -->
+    <section class="about-wrap" id="about">
+      <div class="folder">
+        <!-- Folder + paper layers drawn in SVG (desktop) -->
+        <svg class="folder-bg" viewBox="0 0 1382 908" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="paper-noise" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4" result="n"/>
+              <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+              <feComponentTransfer in="g" result="a"><feFuncA type="table" tableValues="0 .10"/></feComponentTransfer>
+              <feComposite in="a" in2="SourceGraphic" operator="in" result="t"/>
+              <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+            </filter>
+            <filter id="smudge"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="115%">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5a4434" flood-opacity=".25"/>
+            </filter>
+          </defs>
+
+          <!-- back folder -->
+          <path fill="#7D6450" d="M13 130 Q13 90 53 90 L835 90 Q855 90 860 68 L866 45 Q874 12 910 12 L1265 12 Q1300 12 1304 47 L1307 78 Q1310 97 1330 97 Q1370 97 1370 137 L1370 855 Q1370 895 1330 895 L53 895 Q13 895 13 855 Z"/>
+          <!-- paper sheets -->
+          <path fill="#CDBBAA" filter="url(#paper-noise)" d="M100 60 Q102 38 125 38 L1310 74 Q1332 75 1332 98 L1318 862 Q1317 884 1295 884 L120 878 Q98 878 98 856 Z"/>
+          <path fill="#DDCFC2" filter="url(#paper-noise)" d="M50 100 Q50 70 80 70 L1305 92 Q1336 93 1336 123 L1336 840 Q1336 868 1306 868 L82 868 Q50 868 50 838 Z"/>
+          <!-- front folder -->
+          <g filter="url(#soft-shadow)">
+            <path fill="#F3E8DF" filter="url(#paper-noise)" d="M55 137 Q55 97 95 97 L768 97 Q793 97 806 115 L834 150 Q844 162 868 162 L1318 162 Q1358 162 1358 202 L1358 823 Q1358 863 1318 863 L95 863 Q55 863 55 823 Z"/>
+          </g>
+          <!-- blue paint smudge -->
+          <g filter="url(#smudge)" opacity=".7">
+            <ellipse cx="1190" cy="143" rx="70" ry="14" fill="#9FBAD0"/>
+            <ellipse cx="1220" cy="152" rx="40" ry="8" fill="#B7CCDC"/>
+          </g>
+        </svg>
+
+        <div class="folder-content">
+          <figure class="statue" aria-hidden="true">
+            <img src="images/statue.jpg" alt="" />
+          </figure>
+
+          <div class="about-heading">
+            <p class="eyebrow">A little more <span class="eyebrow-line"></span></p>
+            <h2>ABOUT ME</h2>
+          </div>
+
+          <article class="card card-skills">
+            <h3>
+              <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="13" width="5" height="8" rx="1"/><rect x="10" y="8" width="5" height="13" rx="1"/><rect x="17" y="3" width="4.5" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              SKILLS
+            </h3>
+            <ul class="chips">
+              <li>UX Research</li>
+              <li>Wireframing</li>
+              <li>Prototyping</li>
+              <li>UI Design</li>
+              <li>Figma</li>
+            </ul>
+          </article>
+
+          <article class="card card-resume">
+            <h3>
+              <span class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h8"/></svg>
+              </span>
+              MY RESUME
+            </h3>
+            <p>Learn more about my education, experience, and my journey as a designer</p>
+            <a class="btn" href="resume.pdf" target="_blank" rel="noopener">
+              View Resume
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            </a>
+          </article>
+
+          <dl class="info-bar">
+            <div><dt>Based in</dt><dd>Chicago, IL</dd></div>
+            <div><dt>Major</dt><dd>Information Science</dd></div>
+            <div><dt>University</dt><dd>UIUC</dd></div>
+          </dl>
+
+          <figure class="polaroid">
+            <span class="tape-grid" aria-hidden="true"></span>
+            <img src="images/cats.jpg" alt="My two tabby cats cuddled up together" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact (envelope) ===== -->
+    <section class="contact" id="contact">
+      <div class="desk">
+        <div class="note" aria-hidden="true">
+          <span class="pin"></span>
+        </div>
+
+        <a class="envelope" href="mailto:hello@example.com" aria-label="Email Rachel">
+          <svg class="env-lines" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 6 L200 132 L394 6" fill="none" stroke="#8A6448" stroke-width="2.2"/>
+          </svg>
+          <span class="seal" aria-hidden="true"><span></span></span>
+          <span class="stamp" aria-hidden="true"><img src="images/cats.jpg" alt="" /></span>
+          <span class="env-label">Let’s connect</span>
+        </a>
+
+        <div class="grid-paper" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Rachel Tam · Designed with curiosity</p>
+  </footer>
+
+</body>
+</html>
