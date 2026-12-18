@@ -1403,3 +1403,16 @@ a.case-file:hover .case-file-photo img { scale: 1.05; }
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none;
 }
 .art-rights { margin: 40px 0 0; max-width: 640px; font: 500 14px/1.6 var(--f-ui); color: var(--brown); }
+
+/* Playground: a faint repeated @witchbrewfrappe watermark over the art (tiles and full-size viewer) */
+.protect-art .play-open, .protect-art .wm { position: relative; }
+.protect-art .wm { display: inline-block; max-width: 100%; line-height: 0; }
+.protect-art .play-open::after, .protect-art .wm::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='130' y='80' text-anchor='middle' transform='rotate(-28 130 75)' font-family='Arial, sans-serif' font-size='19' font-weight='700' fill='%23ffffff' fill-opacity='.30' stroke='%232B221B' stroke-opacity='.18' stroke-width='.8'%3E@witchbrewfrappe%3C/text%3E%3C/svg%3E") 0 0 / 260px 150px repeat;
+}
+.print-note { display: none; }
+@media print {
+  .protect-art .play-grid, .protect-art .lightbox { display: none !important; }
+  .protect-art .print-note { display: block; margin: 24px 0 0; font: 600 16px var(--f-ui); color: var(--brown); }
+}
