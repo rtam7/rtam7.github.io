@@ -8,7 +8,7 @@
     '.hero-photo', '.hero-text', '.about-wrap .folder', '.contact.works',
     // inner pages
     '.page-head', '.case-cover', '.case-section', '.case-next',
-    '.case-cards > *', '.case-files > .case-file', '.play-tile', '.room-game'
+    '.case-cards > *', '.case-files > .case-file', '.art-grid > .art', '.room-game'
   ];
   let items = [...document.querySelectorAll(selectors.join(','))];
   // a block inside another block fades with its parent, except cards, which still take turns
@@ -18,7 +18,7 @@
   // siblings that share a row get a small delay each
   items.forEach(el => {
     const row = el.parentElement;
-    if (row.matches('.case-cards, .case-files, .play-grid')) {
+    if (row.matches('.case-cards, .case-files, .art-grid')) {
       el.style.setProperty('--reveal-delay', `${[...row.children].indexOf(el) % 4 * 90}ms`);
     }
     el.classList.add('reveal');

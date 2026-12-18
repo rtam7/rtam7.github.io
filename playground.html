@@ -41,31 +41,27 @@
       <p class="page-intro">What I make and learn outside of design work: my artwork, hobbies and the new skills I pick up along the way.</p>
     </header>
 
-    <!-- Replace these placeholder tiles with your artwork, hobbies and skills -->
-    <div class="play-grid">
-      <figure class="play-tile">
-        <div class="play-img"><span>Image</span></div>
-        <figcaption><span class="play-tag">Art</span>Artwork title</figcaption>
+    <!-- Each piece is a button that opens the full-size image; copy one <figure class="art"> to add another -->
+    <div class="art-grid" data-zoom-group>
+      <figure class="art">
+        <button class="art-open zoom" type="button" data-full="images/playground/sailor-moon.webp" data-title="Sailor Moon fan art" data-desc="Trying out a new art style and colouring style. 2026">
+          <img src="images/playground/sailor-moon-thumb.webp" width="900" height="900" alt="Fan art of Sailor Moon as Princess Serenity, looking back over her shoulder with sunlight through leaves" loading="lazy" />
+        </button>
+        <figcaption>
+          <p class="art-meta"><span class="play-tag">Fan art</span> 2026</p>
+          <h2>Sailor Moon</h2>
+          <p>Trying out a new art style and colouring style.</p>
+        </figcaption>
       </figure>
-      <figure class="play-tile">
-        <div class="play-img"><span>Image</span></div>
-        <figcaption><span class="play-tag">Art</span>Artwork title</figcaption>
-      </figure>
-      <figure class="play-tile">
-        <div class="play-img"><span>Image</span></div>
-        <figcaption><span class="play-tag">Hobby</span>Hobby</figcaption>
-      </figure>
-      <figure class="play-tile">
-        <div class="play-img"><span>Image</span></div>
-        <figcaption><span class="play-tag">New skill</span>Something I’m learning</figcaption>
-      </figure>
-      <figure class="play-tile">
-        <div class="play-img"><span>Image</span></div>
-        <figcaption><span class="play-tag">Art</span>Artwork title</figcaption>
-      </figure>
-      <figure class="play-tile">
-        <div class="play-img"><span>Image</span></div>
-        <figcaption><span class="play-tag">Hobby</span>Hobby</figcaption>
+      <figure class="art">
+        <button class="art-open zoom" type="button" data-full="images/playground/misa.webp" data-title="Misa fan art, Death Note" data-desc="Testing colours and posing. 2026">
+          <img src="images/playground/misa-thumb.webp" width="900" height="1288" alt="Fan art of Misa from Death Note crouching in a black lace dress, with white wings in a beam of light" loading="lazy" />
+        </button>
+        <figcaption>
+          <p class="art-meta"><span class="play-tag">Fan art</span> 2026</p>
+          <h2>Misa, Death Note</h2>
+          <p>Testing colours and posing.</p>
+        </figcaption>
       </figure>
     </div>
   </main>
@@ -76,5 +72,6 @@
 
   <script src="js/nav.js"></script>
   <script src="js/reveal.js"></script>
+  <script src="js/case.js"></script>
 </body>
 </html>
