@@ -1272,13 +1272,13 @@ button.phone:hover img { transform: scale(1.02); }
 @keyframes dossier-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 .dossier {
-  position: relative; display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); column-gap: 48px; row-gap: 28px; align-items: start;
+  position: relative; display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); column-gap: 56px; row-gap: 28px; align-items: start;
   padding: 40px 44px 44px; border-radius: 30px;
   background: var(--card); border: 3px solid #fff; box-shadow: 0 6px 22px rgba(140, 105, 80, .22);
 }
 .dossier-photo { grid-column: 1; grid-row: 1; position: relative; margin: 0; padding: 12px 12px 14px; background: #FBF7F0; rotate: -2.5deg; box-shadow: 0 6px 16px rgba(82, 68, 56, .22); }
-.dossier-photo img { display: block; width: 100%; aspect-ratio: 740 / 443; object-fit: cover; }
-.dossier-photo figcaption, .dossier-associates figcaption { margin-top: 10px; font: 400 15px var(--f-logo); color: var(--brown); text-align: center; }
+.dossier-photo img { display: block; width: 100%; height: auto; aspect-ratio: 751 / 971; object-fit: cover; }
+.dossier-photo figcaption { margin-top: 10px; font: 400 15px var(--f-logo); color: var(--brown); text-align: center; }
 /* a paperclip holding the photo to the file */
 .dossier-clip {
   position: absolute; top: -18px; left: 28px; width: 18px; height: 52px; z-index: 1;
@@ -1301,19 +1301,22 @@ button.phone:hover img { transform: scale(1.02); }
   transition: background .2s ease, color .2s ease;
 }
 .btn-ghost:hover { background: var(--brown); color: #fff; }
-.dossier-associates {
-  grid-column: 1; grid-row: 2; justify-self: end; width: 170px; margin: 0 14px 0 0; padding: 8px 8px 4px;
-  background: #FBF7F0; rotate: 4deg; box-shadow: 0 6px 16px rgba(82, 68, 56, .22);
-}
-.dossier-associates img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-.dossier-associates figcaption { margin: 6px 0 2px; font-size: 12px; }
+.dossier-associates { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+.dossier-assoc-title { grid-column: 1 / -1; margin: 0; font: 700 12px var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--tan); }
+.assoc { margin: 0; padding: 7px 7px 4px; background: #FBF7F0; box-shadow: 0 5px 14px rgba(82, 68, 56, .22); }
+.assoc-sora { rotate: -3deg; }
+.assoc-miso { rotate: 3deg; translate: 0 6px; }
+.assoc img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.assoc figcaption { margin: 5px 0 1px; font: 400 14px var(--f-logo); color: var(--brown); text-align: center; }
 
 @media (max-width: 860px) {
   .case-two { margin-top: 80px; padding-top: 48px; }
+  .case-two .eyebrow { white-space: nowrap; }
+  .case-two .eyebrow-line { width: 60px; }
   .dossier { grid-template-columns: 1fr; gap: 32px; padding: 30px 22px 30px; border-radius: 22px; }
   .dossier-photo, .dossier-text, .dossier-associates { grid-column: 1; grid-row: auto; }
-  .dossier-photo { width: min(92%, 360px); justify-self: center; }
+  .dossier-photo { width: min(80%, 300px); justify-self: center; }
   .dossier-facts div { grid-template-columns: 1fr; gap: 6px; }
-  .dossier-associates { justify-self: center; width: 180px; margin-top: 0; }
+  .dossier-associates { justify-self: center; width: min(100%, 320px); margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .case-two.is-open .dossier { animation: none; } }
