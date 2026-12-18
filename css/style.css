@@ -20,7 +20,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
 body {
   margin: 0;
   background: var(--cream);
@@ -33,6 +33,7 @@ a { color: inherit; }
 
 /* ---------- Nav ---------- */
 .nav {
+  scroll-snap-align: start;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -90,7 +91,9 @@ a { color: inherit; }
   gap: clamp(32px, 4vw, 72px);
   max-width: 1728px;
   margin: 0 auto;
-  padding: clamp(80px, 13vw, 210px) clamp(24px, 6vw, 100px) clamp(120px, 14vw, 240px);
+  /* fill the first screen together with the nav (~78px) */
+  min-height: calc(100svh - 78px);
+  padding: 32px clamp(24px, 6vw, 100px) 72px;
 }
 .hero-photo {
   aspect-ratio: 764 / 466;
@@ -136,11 +139,16 @@ a { color: inherit; }
 /* ---------- About (folder) ---------- */
 .about-wrap {
   background: linear-gradient(to bottom, var(--cream) 0%, #E9DCD1 20%, #B9A797 55%, #8A7464 80%, var(--brown-dark) 100%);
-  padding: 40px clamp(16px, 4vw, 60px) 120px;
+  /* each section fills one screen, content centred */
+  min-height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 48px clamp(16px, 4vw, 60px);
+  scroll-snap-align: start;
 }
 .folder {
   position: relative;
-  max-width: 1382px;
+  /* as wide as possible while the whole folder still fits in the screen height */
+  width: min(100%, 1382px, calc((100svh - 96px) * 1382 / 908));
   margin: 0 auto;
   aspect-ratio: 1382 / 908;
   container-type: inline-size;
@@ -273,8 +281,14 @@ a { color: inherit; }
 }
 
 /* ---------- Contact (envelope) ---------- */
-.contact { background: var(--brown-dark); padding: 60px 24px 140px; }
-.desk { position: relative; max-width: 900px; margin: 0 auto; aspect-ratio: 900 / 560; container-type: inline-size; }
+.contact {
+  background: var(--brown-dark);
+  min-height: calc(100svh - 57px); /* plus the footer = one full screen */
+  display: flex; align-items: center; justify-content: center;
+  padding: 48px 24px;
+  scroll-snap-align: start;
+}
+.desk { position: relative; width: min(100%, 900px, calc((100svh - 200px) * 900 / 560)); margin: 0 auto; aspect-ratio: 900 / 560; container-type: inline-size; }
 
 .note {
   position: absolute; left: 60%; top: 0; width: 28%; height: 92%;
@@ -378,11 +392,11 @@ a { color: inherit; }
   .nav a:not(.logo) { font-size: 17px; }
   .nav ul { gap: 22px; }
 
-  .hero { grid-template-columns: 1fr; padding-top: 56px; text-align: left; }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 56px; text-align: left; }
   .hero-photo { max-width: 560px; width: 100%; margin: 0 auto; }
 
   /* folder becomes a single stacked card */
-  .folder { aspect-ratio: auto; container-type: normal; background: var(--card); border-radius: 28px; padding: 32px 22px; box-shadow: 0 0 0 10px var(--brown); }
+  .folder { width: 100%; aspect-ratio: auto; container-type: normal; background: var(--card); border-radius: 28px; padding: 32px 22px; box-shadow: 0 0 0 10px var(--brown); }
   .folder-bg { display: none; }
   .folder-content { position: static; display: flex; flex-direction: column; gap: 20px; }
   .folder-content > * { position: static !important; width: auto !important; height: auto !important; }
