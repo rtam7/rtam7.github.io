@@ -41,9 +41,12 @@ a { color: inherit; }
   justify-content: space-between;
   min-height: var(--nav-h);
   padding: 12px max(clamp(24px, 6vw, 108px), calc((100% - 1728px) / 2 + 108px));
-  /* transparent: only the text colour changes, set by the script
-     (dark over cream, fading to cream over the brown sections) */
-  background: transparent;
+  /* frosted glass: a light see-through tint (colour set by the script to
+     match the page behind) plus a blur, so the page still shows through.
+     The text fades from dark to cream over the brown sections. */
+  background: rgba(244, 233, 224, .45);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
 }
 .logo {
   display: inline-flex;
