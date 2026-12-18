@@ -1348,3 +1348,45 @@ button.phone:hover img { transform: scale(1.02); }
 /* Fade-in on scroll (js/reveal.js adds these classes; without JS everything just shows) */
 .has-reveal .reveal { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .3, 1); transition-delay: var(--reveal-delay, 0ms); }
 .has-reveal .reveal.is-in { opacity: 1; translate: none; }
+
+/* ---------- My Works: case files ---------- */
+.case-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.case-filters button {
+  padding: 7px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--tan-soft); font: 600 14px var(--f-ui); color: var(--brown);
+  transition: background .2s ease, color .2s ease;
+}
+.case-filters button:hover { background: #DCC8B5; }
+.case-filters button.is-on { background: var(--brown); color: #fff; }
+.case-filters button:focus-visible { outline: 2px solid var(--brown-dark); outline-offset: 2px; }
+
+.case-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 34px; align-items: start; }
+.case-file {
+  display: block; color: inherit; text-decoration: none;
+  background: #FBF7F0; border: 1.5px solid #E3D3C3; border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(140, 105, 80, .18);
+  transition: translate .3s ease, box-shadow .3s ease;
+}
+a.case-file:hover, a.case-file:focus-visible { translate: 0 -8px; box-shadow: 0 16px 30px rgba(140, 105, 80, .28); outline: none; }
+a.case-file:focus-visible { outline: 2px solid var(--brown-dark); outline-offset: 3px; }
+.case-file-no { margin: 0; padding: 11px 18px; border-bottom: 1.5px dashed #D9C6B3; font: 400 14px "Special Elite", var(--f-logo); letter-spacing: .04em; color: var(--brown-dark); }
+.case-file-photo { margin: 18px 18px 0; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; }
+.case-file-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .4s ease; }
+a.case-file:hover .case-file-photo img { scale: 1.05; }
+.case-file-text { padding: 16px 20px 20px; }
+.case-file h2 { margin: 4px 0 6px; font: 700 22px/1.2 var(--f-display); color: var(--brown); }
+.case-file p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--brown); }
+.case-file-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.case-file-tags li { padding: 3px 10px; border-radius: 6px; background: var(--tan-soft); font: 500 13px var(--f-ui); color: var(--brown); }
+.case-file-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.case-file-open { font: 600 15px var(--f-ui); color: var(--brown-dark); }
+.case-file-stamp {
+  padding: 2px 9px; border: 2px solid #B0443A; border-radius: 4px; rotate: -6deg;
+  font: 700 12px var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: #B0443A;
+}
+.case-file.is-pending { background: none; border: 2px dashed var(--tan); box-shadow: none; }
+.case-file.is-pending .case-file-photo { display: grid; place-items: center; background: var(--tan-soft); font: 400 15px "Special Elite", var(--f-logo); color: var(--brown); }
+.case-file.is-pending .case-file-open { color: var(--tan); }
+.case-file.is-pending .case-file-stamp { border-color: var(--brown); border-style: dashed; color: var(--brown); }
+.case-file[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .case-file, .case-file-photo img { transition: none; } }

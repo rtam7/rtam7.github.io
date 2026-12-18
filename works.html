@@ -36,55 +36,48 @@
 
     <main class="page">
     <header class="page-head">
-      <p class="eyebrow">Case studies <span class="eyebrow-line"></span></p>
+      <p class="eyebrow">Case archive <span class="eyebrow-line"></span></p>
       <h1>MY WORKS</h1>
-      <p class="page-intro">A showcase of my UX/UI projects, from research and wireframes to the final designs.</p>
+      <p class="page-intro">Every case Rachel has cracked so far. Open a file to see how it was solved.</p>
+      <div class="case-filters" role="group" aria-label="Filter cases">
+        <button type="button" class="is-on" aria-pressed="true" data-filter="all">All cases</button>
+        <button type="button" aria-pressed="false" data-filter="UX Research">UX Research</button>
+        <button type="button" aria-pressed="false" data-filter="A/B Testing">A/B Testing</button>
+        <button type="button" aria-pressed="false" data-filter="Mobile app">Mobile app</button>
+      </div>
     </header>
 
-    <!-- Replace these placeholder cards with your projects -->
-    <div class="works-grid">
-      <article class="paper">
-        <div class="paper-thumb"><img src="images/keepfresh/cover.webp" width="1600" height="1200" alt="KeepFresh app screens" loading="lazy" /></div>
-        <h3>KeepFresh</h3>
-        <p>A mobile app that tracks the food you have and when it expires, so less of it goes to waste.</p>
-        <ul class="paper-tags"><li>Mobile app</li><li>UX/UI Design</li><li>Group project</li></ul>
-        <a class="paper-link" href="keepfresh.html">View case study <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="paper">
-        <div class="paper-thumb"><img src="images/mtd/cover.webp" width="1600" height="1200" alt="MTD Connect redesign screens" loading="lazy" /></div>
-        <h3>MTD Connect</h3>
-        <p>A redesign of a campus ride app that makes fares and accessibility settings easy to find.</p>
-        <ul class="paper-tags"><li>UX Research</li><li>A/B Testing</li><li>Group project</li></ul>
-        <a class="paper-link" href="mtd.html">View case study <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="paper">
-        <div class="paper-thumb"><span>Project image</span></div>
-        <h3>Project title</h3>
-        <p>A one-line summary of the problem, your role and the outcome.</p>
-        <ul class="paper-tags"><li>UX Research</li><li>UI Design</li></ul>
-        <a class="paper-link" href="#">View case study <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="paper">
-        <div class="paper-thumb"><span>Project image</span></div>
-        <h3>Project title</h3>
-        <p>A one-line summary of the problem, your role and the outcome.</p>
-        <ul class="paper-tags"><li>UX Research</li><li>UI Design</li></ul>
-        <a class="paper-link" href="#">View case study <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="paper">
-        <div class="paper-thumb"><span>Project image</span></div>
-        <h3>Project title</h3>
-        <p>A one-line summary of the problem, your role and the outcome.</p>
-        <ul class="paper-tags"><li>UX Research</li><li>UI Design</li></ul>
-        <a class="paper-link" href="#">View case study <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="paper">
-        <div class="paper-thumb"><span>Project image</span></div>
-        <h3>Project title</h3>
-        <p>A one-line summary of the problem, your role and the outcome.</p>
-        <ul class="paper-tags"><li>UX Research</li><li>UI Design</li></ul>
-        <a class="paper-link" href="#">View case study <span aria-hidden="true">→</span></a>
-      </article>
+    <!-- Each case is a file: add a new project by copying one <a class="case-file"> block -->
+    <div class="case-files">
+      <a class="case-file" href="keepfresh.html" data-tags="Mobile app|UX/UI Design">
+        <p class="case-file-no">CASE FILE No. 01</p>
+        <div class="case-file-photo"><img src="images/keepfresh/cover.webp" width="1600" height="1200" alt="KeepFresh app screens" loading="lazy" /></div>
+        <div class="case-file-text">
+          <h2>KeepFresh</h2>
+          <p>A mobile app that tracks the food you have and when it expires, so less of it goes to waste.</p>
+          <ul class="case-file-tags"><li>Mobile app</li><li>UX/UI Design</li><li>Fall 2026</li></ul>
+          <div class="case-file-foot"><span class="case-file-open">Open file <span aria-hidden="true">→</span></span><span class="case-file-stamp">Solved</span></div>
+        </div>
+      </a>
+      <a class="case-file" href="mtd.html" data-tags="UX Research|A/B Testing">
+        <p class="case-file-no">CASE FILE No. 02</p>
+        <div class="case-file-photo"><img src="images/mtd/cover.webp" width="1600" height="1200" alt="MTD Connect redesign screens" loading="lazy" /></div>
+        <div class="case-file-text">
+          <h2>MTD Connect</h2>
+          <p>A redesign of a campus ride app that makes fares and accessibility settings easy to find.</p>
+          <ul class="case-file-tags"><li>UX Research</li><li>A/B Testing</li><li>Fall 2026</li></ul>
+          <div class="case-file-foot"><span class="case-file-open">Open file <span aria-hidden="true">→</span></span><span class="case-file-stamp">Solved</span></div>
+        </div>
+      </a>
+      <div class="case-file is-pending" data-tags="">
+        <p class="case-file-no">CASE FILE No. 03</p>
+        <div class="case-file-photo"><span>evidence pending…</span></div>
+        <div class="case-file-text">
+          <h2>Next case</h2>
+          <p>Rachel’s next project lands here once it’s cracked.</p>
+          <div class="case-file-foot"><span class="case-file-open">Coming soon</span><span class="case-file-stamp">Open</span></div>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -94,5 +87,6 @@
 
   <script src="js/nav.js"></script>
   <script src="js/reveal.js"></script>
+  <script src="js/works.js"></script>
 </body>
 </html>
