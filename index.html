@@ -27,9 +27,9 @@
     <nav>
       <ul id="site-menu">
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="#works">Works</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="works.html">My Works</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="#about">About Me</a></li>
       </ul>
     </nav>
   </header>
@@ -197,6 +197,7 @@
             <a class="paper-link" href="works.html">View case study <span aria-hidden="true">→</span></a>
           </article>
           </div>
+          <div class="papers-foot">
           <div class="papers-nav" hidden>
             <button class="pn-btn pn-prev" type="button" aria-label="Previous case study">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -205,6 +206,8 @@
             <button class="pn-btn pn-next" type="button" aria-label="Next case study">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
+          </div>
+          <a class="see-more" href="works.html">See more works <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -224,7 +227,6 @@
       const about = document.querySelector('#about');
       const homeLink = nav.querySelector('a[href="index.html"]:not(.logo)');
       const aboutLink = nav.querySelector('a[href="#about"]');
-      const worksLink = nav.querySelector('a[href="#works"]');
       const works = document.querySelector('#works');
       // same colour stops as the About section's background gradient
       const stops = [[0, [244, 234, 225]], [.2, [232, 220, 209]], [.55, [185, 167, 151]], [.8, [128, 102, 81]], [1, [82, 68, 56]]];
@@ -256,7 +258,6 @@
         const inAbout = a.top <= h + 1 && !inWorks;
         homeLink.toggleAttribute('aria-current', a.top > h + 1);
         aboutLink.toggleAttribute('aria-current', inAbout);
-        worksLink.toggleAttribute('aria-current', inWorks);
       };
       addEventListener('scroll', update, { passive: true });
       addEventListener('resize', update);
