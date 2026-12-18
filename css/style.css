@@ -1391,21 +1391,9 @@ a.case-file:hover .case-file-photo img { scale: 1.05; }
 .case-file[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .case-file, .case-file-photo img { transition: none; } }
 
-/* ---------- Playground: artwork ---------- */
-.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 34px; align-items: start; max-width: 980px; }
-.art {
-  margin: 0; padding: 16px 16px 20px;
-  background: #FBF7F0; border: 1.5px solid #E3D3C3; border-radius: 4px;
-  box-shadow: 0 6px 18px rgba(140, 105, 80, .18);
-  transition: translate .3s ease, box-shadow .3s ease;
-}
-.art:hover { translate: 0 -6px; box-shadow: 0 16px 30px rgba(140, 105, 80, .26); }
-.art-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: none; cursor: zoom-in; }
-.art-open img { display: block; width: 100%; height: auto; transition: scale .4s ease; }
-.art:hover .art-open img { scale: 1.03; }
-.art-open:focus-visible { outline: 2px solid var(--brown-dark); outline-offset: 3px; }
-.art figcaption { padding: 14px 4px 0; }
-.art-meta { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 600 13px var(--f-ui); color: var(--brown); }
-.art h2 { margin: 0 0 4px; font: 700 22px/1.2 var(--f-display); color: var(--brown); }
-.art figcaption > p:last-child { margin: 0; font-size: 15px; line-height: 1.5; color: var(--brown); }
-@media (prefers-reduced-motion: reduce) { .art, .art-open img { transition: none; } }
+/* ---------- Playground: real artwork in the tiles (opens full size) ---------- */
+.play-open { display: block; width: 100%; height: auto; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; aspect-ratio: auto !important; background: none; }
+.play-open img { display: block; width: 100%; height: auto; transition: scale .4s ease; }
+.play-open:hover img { scale: 1.03; }
+.play-open:focus-visible { outline: 2px solid var(--brown-dark); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .play-open img { transition: none; } }
