@@ -165,14 +165,15 @@
 
   <script>
     {
-      // Nav bar fades from cream to brown as it passes over the darkening
-      // bottom of the About section, and back to cream on the way up.
+      // The nav bar is transparent. Its text fades from dark brown to cream as
+      // the page behind it turns brown, and back again on the way up.
       const nav = document.querySelector('.nav');
       const about = document.querySelector('#about');
       const homeLink = nav.querySelector('a[href="index.html"]:not(.logo)');
       const aboutLink = nav.querySelector('a[href="#about"]');
       // same colour stops as the About section's background gradient
       const stops = [[0, [244, 233, 224]], [.2, [233, 220, 209]], [.55, [185, 167, 151]], [.8, [138, 116, 100]], [1, [87, 69, 55]]];
+      const ink = [42, 31, 25], cream = [244, 233, 224];
       const colourAt = f => {
         f = Math.min(1, Math.max(0, f));
         for (let k = 1; k < stops.length; k++) {
@@ -186,11 +187,12 @@
       const update = () => {
         const h = nav.offsetHeight;
         const a = about.getBoundingClientRect();
-        // where the bar's bottom edge sits within the About section (0 = top, 1 = bottom),
-        // so the bar always matches the colour just beneath it
-        const [r, g, b] = colourAt((h - a.top) / a.height);
-        nav.style.background = `rgba(${r}, ${g}, ${b}, .92)`;
-        nav.classList.toggle('is-dark', 0.299 * r + 0.587 * g + 0.114 * b < 150);
+        // page colour behind the middle of the bar (0 = top of About, 1 = bottom)
+        const [r, g, b] = colourAt((h / 2 - a.top) / a.height);
+        const light = 0.299 * r + 0.587 * g + 0.114 * b;
+        // 0 = dark text (light page) ... 1 = cream text (dark page)
+        const t = Math.min(1, Math.max(0, (190 - light) / 70));
+        nav.style.color = `rgb(${ink.map((v, n) => Math.round(v + (cream[n] - v) * t))})`;
         // underline the link for the section under the bar
         const inAbout = a.top <= h + 1 && a.bottom > h + 1;
         homeLink.toggleAttribute('aria-current', a.top > h + 1);
