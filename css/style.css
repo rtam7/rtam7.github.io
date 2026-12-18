@@ -85,6 +85,21 @@ a { color: inherit; }
 .nav a:not(.logo):hover::after,
 .nav a[aria-current="page"]::after { transform: scaleX(1); }
 
+/* hamburger (phones only) */
+.menu-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  padding: 11px 9px;
+  border: 0; background: none; color: inherit;
+  cursor: pointer;
+  flex-direction: column; justify-content: space-between;
+}
+.menu-toggle span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .2s ease; }
+.menu-open .menu-toggle span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+.menu-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+
 /* ---------- Shared eyebrow ---------- */
 .eyebrow {
   display: flex;
@@ -171,6 +186,8 @@ a { color: inherit; }
   container-type: inline-size;
 }
 .folder-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.folder-bg-m { display: none; }  /* portrait outline, phones only */
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .folder-content { position: absolute; inset: 0; }
 
 /* all sizes below use cqw so the folder scales as one piece (1cqw = 13.82px at full size) */
@@ -302,25 +319,30 @@ a { color: inherit; }
   background: var(--brown-dark);
   min-height: calc(100svh - var(--nav-h) - 57px); /* plus the footer = the screen below the nav */
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 28px;
   padding: 48px 24px;
   scroll-snap-align: start;
 }
-.works-heading { text-align: center; }
-.works-heading .eyebrow { justify-content: center; font-size: 18px; gap: 20px; white-space: nowrap; }
-@media (max-width: 600px) { .works-heading .eyebrow { font-size: 14px; gap: 14px; } .works-heading .eyebrow-line { width: 56px; } }
-.works-heading .eyebrow-line { width: 120px; height: 2px; }
-.works-heading h2 {
-  margin: 6px 0 0;
+/* "MY WORKS" sits on the envelope's top edge, like in the design */
+.scene { position: relative; transition: opacity .35s ease, visibility 0s; }
+.works-title {
+  position: absolute; z-index: 8;
+  left: 25%; bottom: 66.4%;          /* in letter-art coordinates: just above the envelope */
+  margin: 0;
   font-family: var(--f-round);
   font-weight: 700;
-  font-size: clamp(40px, 4.4vw, 64px);
-  line-height: 1.05;
+  font-size: clamp(22px, calc(var(--letter-w) * .063), 64px);
+  line-height: 1;
   color: var(--cream);
+  pointer-events: none;
+  transition: opacity .3s ease;
 }
+.scene:has(.letter.is-open) .works-title { opacity: 0; }
 
 /* letter and papers share one grid cell, so they swap in place */
-.stage { display: grid; place-items: center; width: 100%; }
+.stage {
+  --letter-w: min(100vw - 48px, 900px, calc((100svh - var(--nav-h) - 57px - 96px - 40px) * 402 / 252));
+  display: grid; place-items: center; width: 100%;
+}
 .stage > * { grid-area: 1 / 1; }
 
 /* The letter is built from layers of the 402×252 artwork, every layer covering
@@ -328,7 +350,7 @@ a { color: inherit; }
    art (base) < inside of envelope < open flap < sheets < envelope front < closed flap < overlay */
 .letter {
   position: relative;
-  width: min(100%, 900px, calc((100svh - var(--nav-h) - 57px - 96px - 150px) * 402 / 252));
+  width: var(--letter-w);
   aspect-ratio: 402 / 252;
   padding: 0; border: 0; background: none; font: inherit; color: inherit;
   cursor: pointer;
@@ -397,27 +419,33 @@ a { color: inherit; }
 .letter.is-open .sheet:nth-child(2) { transition-delay: .63s, 0s; }
 .letter.is-open .sheet:nth-child(3) { transition-delay: .71s, 0s; }
 
-/* hover: white overlay with the typing line on top */
-.letter-overlay {
-  z-index: 7;
-  inset: -3%; width: auto; height: auto;
-  display: grid; place-items: center;
-  border-radius: 2.4cqw;
-  background: rgba(253, 250, 245, .82);
-  -webkit-backdrop-filter: blur(2px);
-          backdrop-filter: blur(2px);
-  opacity: 0;
-  transition: opacity .3s ease;
-  pointer-events: none;
-}
-.letter.show-overlay .letter-overlay { opacity: 1; }
+/* hover: the typing line on a white pill that grows as the text is typed */
 .typed {
+  position: absolute; z-index: 7;
+  inset: auto; width: auto; height: auto;
+  left: 44.3%; top: 47%;              /* centred on the envelope */
+  transform: translate(-50%, -50%);
   white-space: nowrap;
   font-family: "Special Elite", "Courier New", monospace;
-  font-size: max(4.4cqw, 15px);
+  font-size: max(3.6cqw, 14px);
   color: #4E3A2C;
   letter-spacing: .02em;
+  pointer-events: none;
 }
+/* the invisible full line fixes where the text starts; the pill grows from there */
+.typed-ghost { visibility: hidden; display: inline-block; padding: .45em .9em; }
+.typed-pill {
+  position: absolute; left: 0; top: 0;
+  padding: .45em .9em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 .4em 1.2em rgba(0, 0, 0, .22);
+  opacity: 0;
+  transform: scale(.9);
+  transform-origin: left center;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.letter.show-overlay .typed-pill { opacity: 1; transform: none; }
 .caret {
   display: inline-block;
   width: .08em; height: 1.05em;
@@ -431,10 +459,10 @@ a { color: inherit; }
 /* ---------- My Works: the papers ---------- */
 .works-papers { display: none; width: min(100%, 1100px); }
 .works.show-works .works-papers { display: grid; }
-.works.show-works .letter { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.works.show-works .scene { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.papers-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.papers-head h2 { margin: 0; font: 700 clamp(28px, 3.4vw, 48px)/1 var(--f-round); color: var(--cream); }
 .close-letter {
-  justify-self: end;
-  margin-bottom: 18px;
   padding: 10px 18px;
   min-height: 44px;
   border: 1.5px solid rgba(244, 233, 224, .6);
@@ -516,38 +544,87 @@ a { color: inherit; }
 }
 
 @media (max-width: 860px) {
-  :root { --nav-h: 96px; }
-  .nav { flex-wrap: wrap; gap: 10px 16px; }
-  .logo { font-size: 26px; }
-  .nav a:not(.logo) { font-size: 17px; }
-  .nav ul { gap: 22px; }
-
-  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 56px; text-align: left; }
+  /* hero: words first, then the photo (phone design) */
+  .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; gap: 44px; }
+  .hero-text { order: -1; }
   .hero-photo { max-width: 560px; width: 100%; margin: 0 auto; }
+}
 
-  /* folder becomes a single stacked card */
-  .folder { width: 100%; aspect-ratio: auto; container-type: normal; background: var(--card); border-radius: 28px; padding: 32px 22px; box-shadow: 0 0 0 10px var(--brown); }
+@media (max-width: 700px) {
+  :root { --nav-h: 68px; }
+  .logo { font-size: 24px; }
+  .logo-star { width: 34px; height: 25px; margin-bottom: 4px; }
+
+  /* nav links fold into the hamburger menu */
+  .menu-toggle { display: flex; margin-left: auto; margin-right: -9px; }
+  .nav > nav { display: contents; }
+  .nav ul {
+    position: absolute; top: calc(100% - 6px); right: clamp(16px, 5vw, 24px);
+    flex-direction: column; gap: 0;
+    min-width: 180px;
+    padding: 8px;
+    border-radius: 16px;
+    background: rgba(250, 245, 239, .97);
+    box-shadow: 0 14px 34px rgba(60, 40, 25, .22);
+    color: var(--ink);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .nav.menu-open ul { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease; }
+  .nav ul a:not(.logo) { display: block; padding: 12px 14px; font-size: 17px; border-radius: 10px; }
+  .nav ul a:not(.logo)::after { display: none; }
+  .nav ul a[aria-current] { background: var(--tan-soft); }
+
+  .hero { padding-inline: 24px; }
+  .hero .eyebrow { font-size: 16px; gap: 18px; }
+  .hero .eyebrow-line { width: 90px; height: 2px; }
+  .hero h1 { font-size: 40px; margin: 8px 0 16px; }
+  .role-pill { font-size: 22px; padding: 12px 40px; }
+  .tagline { margin-top: 26px; font-size: 16px; border-left-width: 6px; padding-left: 20px; }
+
+  /* About: the portrait folder from the phone design (392×477 artwork);
+     positions are % of that artwork, sizes in cqw so it scales as one piece */
+  .about-wrap { padding: 40px 10px; }
+  .folder { width: 100%; aspect-ratio: 392 / 477; }
   .folder-bg { display: none; }
-  .folder-content { position: static; display: flex; flex-direction: column; gap: 20px; }
-  .folder-content > * { position: static !important; width: auto !important; height: auto !important; }
-  .statue { display: none; }
-  .about-heading .eyebrow { font-size: 15px; gap: 16px; }
-  .about-heading .eyebrow-line { width: 100px; height: 2px; }
-  .about-heading h2 { font-size: 40px; margin-top: 6px; }
-  .card { padding: 22px; border-radius: 22px; border-width: 2px; }
-  .card h3 { font-size: 22px; gap: 14px; margin-bottom: 16px; }
-  .icon-badge { width: 44px; height: 44px; }
-  .icon-badge svg { width: 24px; height: 24px; }
-  .chips { gap: 10px; max-width: none; }
-  .chips li, .card-resume p, .btn { font-size: 16px; }
-  .chips li { padding: 7px 14px; border-radius: 14px; }
-  .card-resume p { max-width: none; margin-bottom: 18px; }
-  .btn { padding: 10px 18px; border-radius: 14px; gap: 10px; }
-  .btn svg { width: 18px; height: 18px; }
-  .info-bar { grid-template-columns: 1fr; gap: 14px; padding: 24px; border-radius: 18px; }
-  .info-bar::before { inset: 6px; border-width: 1.5px; border-radius: 13px; }
-  .info-bar dt { font-size: 12px; }
-  .info-bar dd { font-size: 18px; margin-top: 4px; }
-  .polaroid { align-self: center; max-width: 240px; padding: 10px 10px 36px; margin-top: 24px; }
-  .tape-grid { top: -18px; height: 30px; }
+  .folder-bg-m { display: block; }
+  .statue { left: .5%; top: 11%; width: 15.5%; }
+  .about-heading { left: 18.6%; top: 9.6%; }
+  .about-heading .eyebrow { font-size: 2.55cqw; gap: 3.6cqw; }
+  .about-heading .eyebrow-line { width: 12.5cqw; height: .45cqw; }
+  .about-heading h2 { font-size: 5.9cqw; margin-top: .6cqw; }
+
+  .card { padding: 4.2cqw 5.4cqw; border-radius: 4.4cqw; border-width: .45cqw; width: 84%; left: 8.4% !important; }
+  .card-skills { top: 21%; height: 24.5%; padding-top: 3.4cqw; }
+  .card-resume { top: 48.4%; height: 32.4%; }
+  .card h3 { font-size: 4.1cqw; gap: 3.2cqw; margin-bottom: 2.6cqw; }
+  .icon-badge { width: 8.4cqw; height: 8.4cqw; }
+  .icon-badge svg { width: 4.8cqw; height: 4.8cqw; }
+  .chips { max-width: none; gap: 2cqw 2cqw; }
+  .chips li { font-size: max(2.9cqw, 11px); padding: .9cqw 2.7cqw; border-radius: 3cqw; }
+  /* phone design order: UX Research, Wireframing, UI Design / Prototyping, Figma */
+  .chips li:nth-child(1) { order: 1; }
+  .chips li:nth-child(2) { order: 2; }
+  .chips li:nth-child(4) { order: 3; }
+  .chips li:nth-child(3) { order: 4; }
+  .chips li:nth-child(5) { order: 5; }
+  .card-resume p { font-size: max(3cqw, 11.5px); max-width: 40cqw; margin-bottom: 3.6cqw; }
+  .btn { font-size: max(2.9cqw, 11px); padding: 1.6cqw 3.2cqw; border-radius: 3cqw; gap: 1.8cqw; }
+  .btn svg { width: 3.2cqw; height: 3.2cqw; }
+
+  .polaroid { left: 57%; top: 53%; width: 28%; padding: 1.6cqw 1.6cqw 5.6cqw; transform: rotate(3deg); }
+  .tape-grid { top: -3.4cqw; height: 5.2cqw;
+    background:
+      repeating-linear-gradient(90deg, rgba(122, 104, 74, .85) 0 .45cqw, transparent .45cqw 2.4cqw),
+      repeating-linear-gradient(0deg, rgba(122, 104, 74, .85) 0 .45cqw, transparent .45cqw 2.4cqw); }
+
+  .info-bar { left: 7.2%; top: 85.4%; width: 86%; height: 9.2%; padding: 0 4.6cqw; border-radius: 2.8cqw; grid-template-columns: 1.05fr 1.35fr .9fr; }
+  .info-bar::before { inset: 1cqw; border-width: .3cqw; border-radius: 2cqw; }
+  .info-bar dt { font-size: max(1.9cqw, 8px); }
+  .info-bar dd { font-size: max(2.6cqw, 10.5px); margin-top: .6cqw; }
+
+  /* My Works: title starts at the envelope's left edge on phones */
+  .works { padding: 40px 16px; }
+  .stage { --letter-w: min(100vw - 32px, 520px); }
+  .works-title { left: 15%; font-size: calc(var(--letter-w) * .062); }
 }

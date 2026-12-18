@@ -21,8 +21,11 @@
         <path d="M24 9 L40 1 M25 14 L44 6 M28 18 L42 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
     <nav>
-      <ul>
+      <ul id="site-menu">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="#works">Works</a></li>
         <li><a href="gallery.html">Gallery</a></li>
@@ -52,8 +55,8 @@
     <!-- ===== About (folder) ===== -->
     <section class="about-wrap" id="about">
       <div class="folder">
-        <!-- Folder + paper layers drawn in SVG (desktop) -->
-        <svg class="folder-bg" viewBox="0 0 1382 908" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Shared filters for both folder outlines (kept in an always-rendered svg) -->
+        <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <filter id="paper-noise" x="0" y="0" width="100%" height="100%">
               <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4" result="n"/>
@@ -67,6 +70,9 @@
               <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5a4434" flood-opacity=".25"/>
             </filter>
           </defs>
+        </svg>
+        <!-- Folder + paper layers drawn in SVG (desktop) -->
+        <svg class="folder-bg" viewBox="0 0 1382 908" preserveAspectRatio="none" aria-hidden="true">
 
           <!-- back folder -->
           <path fill="#7D6450" d="M13 130 Q13 90 53 90 L835 90 Q855 90 860 68 L866 45 Q874 12 910 12 L1265 12 Q1300 12 1304 47 L1307 78 Q1310 97 1330 97 Q1370 97 1370 137 L1370 855 Q1370 895 1330 895 L53 895 Q13 895 13 855 Z"/>
@@ -81,6 +87,16 @@
           <g filter="url(#smudge)" opacity=".7">
             <ellipse cx="1190" cy="143" rx="70" ry="14" fill="#9FBAD0"/>
             <ellipse cx="1220" cy="152" rx="40" ry="8" fill="#B7CCDC"/>
+          </g>
+        </svg>
+
+        <!-- Portrait folder for phones -->
+        <svg class="folder-bg folder-bg-m" viewBox="0 0 392 477" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#7D6450" d="M4 40 Q4 22 22 22 L228 22 Q238 22 241 14 L243 10 Q246 4 254 4 L370 4 Q382 4 384 16 L385 24 Q388 30 388 40 L388 456 Q388 472 372 472 L20 472 Q4 472 4 456 Z"/>
+          <path fill="#CDBBAA" filter="url(#paper-noise)" d="M14 26 Q14 14 26 14 L376 20 Q388 20 388 32 L384 458 Q384 470 372 470 L26 468 Q14 468 14 456 Z"/>
+          <path fill="#DDCFC2" filter="url(#paper-noise)" d="M10 36 Q10 22 24 22 L370 26 Q384 26 384 40 L384 452 Q384 466 370 466 L24 466 Q10 466 10 452 Z"/>
+          <g filter="url(#soft-shadow)">
+            <path fill="#F3E8DF" filter="url(#paper-noise)" d="M18 34 Q18 20 32 20 L224 20 Q234 20 239 27 L243 32 Q246 36 256 36 L368 36 Q382 36 382 50 L382 450 Q382 464 368 464 L32 464 Q18 464 18 450 Z"/>
           </g>
         </svg>
 
@@ -140,23 +156,24 @@
 
     <!-- ===== My Works: a sealed letter that opens into project papers ===== -->
     <section class="contact works" id="works">
-      <div class="works-heading">
-        <p class="eyebrow">Open the letter <span class="eyebrow-line"></span></p>
-        <h2>MY WORKS</h2>
-      </div>
-
       <div class="stage">
+        <div class="scene">
+        <h2 class="works-title">MY WORKS</h2>
         <button class="letter" type="button" aria-expanded="false" aria-controls="works-papers" aria-label="Open the letter to see my works">
           <img class="letter-art" src="images/letter.png" alt="" width="402" height="252" />
           <span class="env-inside" aria-hidden="true"></span>
           <span class="sheets" aria-hidden="true"><span class="sheet"></span><span class="sheet"></span><span class="sheet"></span></span>
           <img class="env-front" src="images/letter-front.png" alt="" width="402" height="252" />
           <span class="flap" aria-hidden="true"><span class="flap-front"></span><span class="flap-seal"></span><span class="flap-back"></span></span>
-          <span class="letter-overlay" aria-hidden="true"><span class="typed"><span class="typed-text" data-text="click to see my works"></span><span class="caret"></span></span></span>
+          <span class="typed" aria-hidden="true"><span class="typed-ghost">click to see my works</span><span class="typed-pill"><span class="typed-text" data-text="click to see my works"></span><span class="caret"></span></span></span>
         </button>
+        </div>
 
         <div class="works-papers" id="works-papers">
-          <button class="close-letter" type="button">Close letter <span aria-hidden="true">×</span></button>
+          <div class="papers-head">
+            <h2>MY WORKS</h2>
+            <button class="close-letter" type="button">Close letter <span aria-hidden="true">×</span></button>
+          </div>
           <div class="papers-grid">
           <article class="paper">
             <div class="paper-thumb"><span>Project image</span></div>
@@ -189,6 +206,7 @@
     <p>© 2026 Rachel Tam · Designed with curiosity</p>
   </footer>
 
+  <script src="js/nav.js"></script>
   <script>
     {
       // The nav bar is filled with the page colour behind it. Its text fades from dark brown to cream as

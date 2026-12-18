@@ -21,8 +21,11 @@
         <path d="M24 9 L40 1 M25 14 L44 6 M28 18 L42 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
     <nav>
-      <ul>
+      <ul id="site-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="works.html" aria-current="page">Works</a></li>
         <li><a href="gallery.html">Gallery</a></li>
@@ -40,5 +43,6 @@
     <p>© 2026 Rachel Tam</p>
   </footer>
 
+  <script src="js/nav.js"></script>
 </body>
 </html>
