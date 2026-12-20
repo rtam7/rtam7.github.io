@@ -5,7 +5,7 @@
 
   const selectors = [
     // homepage
-    '.hero-photo', '.hero-text', '.about-wrap .folder', '.contact.works',
+    '.hero-photo', '.hero-text', '.about-wrap .folder', '.contact.works .stage',
     // inner pages
     '.page-head', '.case-cover', '.case-section', '.case-next',
     '.case-cards > *', '.case-files > .case-file', '.play-tile', '.room-game'
