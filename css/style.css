@@ -1416,3 +1416,7 @@ a.case-file:hover .case-file-photo img { scale: 1.05; }
   .protect-art .play-grid, .protect-art .lightbox { display: none !important; }
   .protect-art .print-note { display: block; margin: 24px 0 0; font: 600 16px var(--f-ui); color: var(--brown); }
 }
+
+/* ---------- 404: case not found ---------- */
+.not-found { min-height: calc(100svh - var(--nav-h) - 140px); }
+.not-found .page-intro { margin-bottom: 4px; }
